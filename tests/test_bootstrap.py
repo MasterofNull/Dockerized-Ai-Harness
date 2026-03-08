@@ -28,6 +28,7 @@ class BootstrapTests(unittest.TestCase):
             payload = json.loads(result.stdout)
             self.assertEqual(payload["stack_root"], tmp)
             self.assertTrue((Path(tmp) / "generated" / "compose" / "docker-compose.core.yaml").exists())
+            self.assertTrue((Path(tmp) / "generated" / "compose" / "docker-compose.apps.yaml").exists())
             self.assertTrue((Path(tmp) / "generated" / "env" / "stack.env.example").exists())
             self.assertTrue((Path(tmp) / "state" / "bootstrap.json").exists())
 
@@ -45,6 +46,7 @@ class BootstrapTests(unittest.TestCase):
             )
             payload = json.loads(result.stdout)
             self.assertIn("postgres", payload["ready_services"])
+            self.assertIn("embeddings", payload["ready_services"])
             self.assertIn("aidb", payload["pending_services"])
 
 

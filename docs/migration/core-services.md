@@ -8,10 +8,12 @@ service code migration from the source repository.
 - PostgreSQL
 - Redis
 - Qdrant
+- Embeddings
 
 These are declared in:
 
 - `compose/docker-compose.core.yaml`
+- `compose/docker-compose.apps.yaml`
 - `config/stack.env.example`
 - `config/migration.yaml`
 
@@ -35,3 +37,7 @@ repo:
 It establishes a real portable runtime baseline and lets the control plane
 bootstrap generated runtime assets into the centralized stack root without
 pretending that the application services have already been migrated.
+
+The embeddings service is the first extracted application-layer service. It
+establishes the pattern for moving service code, shared config helpers, and
+build contexts into this repo incrementally.

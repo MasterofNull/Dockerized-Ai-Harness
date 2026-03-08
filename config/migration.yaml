@@ -4,9 +4,9 @@ ready_services:
   - postgres
   - redis
   - qdrant
+  - embeddings
 
 pending_services:
-  - embeddings
   - llama_cpp
   - aidb
   - hybrid_coordinator
@@ -18,4 +18,5 @@ pending_services:
 
 notes:
   - Core third-party infrastructure services are declared in the first portable compose slice.
-  - Application and management services still need to be migrated into this repo as self-contained build contexts.
+  - The embeddings service has been extracted into this repo as the first migrated application service.
+  - AIDB and hybrid coordinator still need to be migrated into this repo as self-contained build contexts.

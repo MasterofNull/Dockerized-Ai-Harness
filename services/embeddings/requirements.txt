@@ -1,0 +1,7 @@
+fastapi>=0.115,<1
+prometheus-client>=0.21,<1
+pydantic>=2.10,<3
+PyYAML>=6.0.1,<7
+sentence-transformers>=3.3,<4
+structlog>=25.1,<26
+uvicorn>=0.34,<1

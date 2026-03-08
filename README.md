@@ -23,6 +23,7 @@ Extract the portable parts of the existing AI stack from the NixOS-first reposit
 5. Build migration slices against the Python control plane under `src/`.
 6. Inventory and port source services from `/home/hyperd/Documents/NixOS-Dev-Quick-Deploy` in validated slices.
 7. Use `compose/docker-compose.core.yaml` as the first portable runtime asset slice.
+8. Use `compose/docker-compose.apps.yaml` for migrated application services.
 
 ## Immediate Next Commands
 

@@ -1,0 +1,15 @@
+embeddings:
+  model: BAAI/bge-small-en-v1.5
+  port: 8081
+  max_input_length: 10000
+  max_batch_size: 32
+  request_timeout: 30
+  model_load_retries: 3
+  model_load_retry_delay: 5
+  batch:
+    max_size: 64
+    max_latency_ms: 25
+    queue_max: 1024
+
+security:
+  api_key_file: /run/secrets/stack_api_key

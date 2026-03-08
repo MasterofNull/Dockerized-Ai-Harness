@@ -1,0 +1,27 @@
+services:
+  embeddings:
+    build:
+      context: ..
+      dockerfile: services/embeddings/Dockerfile
+    restart: unless-stopped
+    ports:
+      - "${EMBEDDINGS_BIND_HOST:-127.0.0.1}:8081:8081"
+    environment:
+      PORT: 8081
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-BAAI/bge-small-en-v1.5}
+      EMBEDDINGS_CONFIG: /app/config/config.yaml
+      TRANSFORMERS_CACHE: /data/cache
+      HF_HOME: /data/cache
+      EMBEDDINGS_API_KEY_FILE: /run/secrets/stack_api_key
+      BATCH_MAX_SIZE: ${EMBEDDINGS_BATCH_MAX_SIZE:-64}
+      BATCH_MAX_LATENCY_MS: ${EMBEDDINGS_BATCH_MAX_LATENCY_MS:-25}
+      BATCH_QUEUE_MAX: ${EMBEDDINGS_BATCH_QUEUE_MAX:-1024}
+    volumes:
+      - ${AIH_STACK_ROOT:?set AIH_STACK_ROOT}/data/embeddings:/data
+      - ${AIH_STACK_ROOT:?set AIH_STACK_ROOT}/secrets:/run/secrets:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; import sys; r=urllib.request.urlopen('http://localhost:8081/health', timeout=5); sys.exit(0 if r.status in (200,503) else 1)"]
+      interval: 30s
+      timeout: 10s
+      retries: 10
+      start_period: 180s
