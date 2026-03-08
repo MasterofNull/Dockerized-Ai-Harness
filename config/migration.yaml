@@ -7,11 +7,11 @@ ready_services:
   - embeddings
 
 extracted_services_pending_validation:
+  - llama_cpp
   - aidb
   - hybrid_coordinator
 
 pending_services:
-  - llama_cpp
   - open_webui
   - mindsdb
   - dashboard
@@ -21,6 +21,8 @@ pending_services:
 notes:
   - Core third-party infrastructure services are declared in the first portable compose slice.
   - The embeddings service has been extracted into this repo as the first migrated application service.
+  - Llama.cpp is now declared as a standalone local build wrapper with an explicit runtime and model-selection contract.
+  - Llama.cpp remains pending runtime validation before promotion to ready_services.
   - AIDB has been imported into this repo using the sanitized upstream import workflow.
   - AIDB remains pending runtime validation before promotion to ready_services.
   - Hybrid coordinator has been imported into this repo using the sanitized upstream import workflow.

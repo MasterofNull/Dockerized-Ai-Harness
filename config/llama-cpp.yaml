@@ -1,0 +1,61 @@
+schema_version: 1
+
+runtime:
+  base_images:
+    default: ghcr.io/ggml-org/llama.cpp:server
+    cuda: ghcr.io/ggml-org/llama.cpp:server-cuda
+    rocm: ghcr.io/ggml-org/llama.cpp:server-rocm
+  defaults:
+    bind_host: 127.0.0.1
+    port: 8080
+    gpu_mode: auto
+    ctx_size: 8192
+    batch_size: 512
+    ubatch_size: 128
+    parallel: 4
+    cache_type_k: q4_0
+    cache_type_v: q4_0
+    enable_metrics: true
+    enable_embeddings: true
+
+model_selection:
+  default_chat_model: qwen2.5-coder-7b
+  recommendations:
+    1-2gb: qwen2.5-0.5b
+    4gb: phi-4-mini
+    8gb: qwen2.5-coder-7b
+    16gb: qwen2.5-coder-7b
+    24-32gb: qwen2.5-coder-14b
+    48gb+: qwen2.5-coder-32b
+
+models:
+  qwen2.5-0.5b:
+    hf_repo: Qwen/Qwen2.5-0.5B-Instruct-GGUF
+    hf_file: qwen2.5-0.5b-instruct-q4_k_m.gguf
+    ram_required_gb: 0.5
+    vram_required_gb: 0
+    tier: nano
+  phi-4-mini:
+    hf_repo: bartowski/Phi-4-mini-instruct-GGUF
+    hf_file: Phi-4-mini-instruct-Q4_K_M.gguf
+    ram_required_gb: 3.5
+    vram_required_gb: 3
+    tier: micro
+  qwen2.5-coder-7b:
+    hf_repo: Qwen/Qwen2.5-Coder-7B-Instruct-GGUF
+    hf_file: qwen2.5-coder-7b-instruct-q4_k_m.gguf
+    ram_required_gb: 5
+    vram_required_gb: 5
+    tier: small
+  qwen2.5-coder-14b:
+    hf_repo: Qwen/Qwen2.5-Coder-14B-Instruct-GGUF
+    hf_file: qwen2.5-coder-14b-instruct-q4_k_m.gguf
+    ram_required_gb: 9
+    vram_required_gb: 9
+    tier: medium
+  qwen2.5-coder-32b:
+    hf_repo: Qwen/Qwen2.5-Coder-32B-Instruct-GGUF
+    hf_file: qwen2.5-coder-32b-instruct-q4_k_m.gguf
+    ram_required_gb: 20
+    vram_required_gb: 20
+    tier: large

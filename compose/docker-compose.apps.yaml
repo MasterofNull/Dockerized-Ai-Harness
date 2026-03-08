@@ -1,4 +1,41 @@
 services:
+  llama-cpp:
+    build:
+      context: ..
+      dockerfile: services/llama-cpp/Dockerfile
+      args:
+        LLAMA_CPP_BASE_IMAGE: ${LLAMA_CPP_BASE_IMAGE:-ghcr.io/ggml-org/llama.cpp:server}
+    restart: unless-stopped
+    ports:
+      - "${LLAMA_BIND_HOST:-127.0.0.1}:8080:8080"
+    environment:
+      AIH_GPU_MODE: ${AIH_GPU_MODE:-auto}
+      LLAMA_HOST: 0.0.0.0
+      LLAMA_PORT: 8080
+      LLAMA_MODEL_ID: ${LLAMA_MODEL_ID:-qwen2.5-coder-7b}
+      LLAMA_MODEL_FILE: ${LLAMA_MODEL_FILE:-qwen2.5-coder-7b-instruct-q4_k_m.gguf}
+      LLAMA_MODEL_PATH: /models/${LLAMA_MODEL_FILE:-qwen2.5-coder-7b-instruct-q4_k_m.gguf}
+      LLAMA_CTX_SIZE: ${LLAMA_CTX_SIZE:-8192}
+      LLAMA_THREADS: ${LLAMA_THREADS:-0}
+      LLAMA_BATCH_SIZE: ${LLAMA_BATCH_SIZE:-512}
+      LLAMA_UBATCH_SIZE: ${LLAMA_UBATCH_SIZE:-128}
+      LLAMA_PARALLEL: ${LLAMA_PARALLEL:-4}
+      LLAMA_N_GPU_LAYERS: ${LLAMA_N_GPU_LAYERS:--1}
+      LLAMA_CACHE_TYPE_K: ${LLAMA_CACHE_TYPE_K:-q4_0}
+      LLAMA_CACHE_TYPE_V: ${LLAMA_CACHE_TYPE_V:-q4_0}
+      LLAMA_ENABLE_METRICS: ${LLAMA_ENABLE_METRICS:-1}
+      LLAMA_ENABLE_EMBEDDINGS: ${LLAMA_ENABLE_EMBEDDINGS:-1}
+      LLAMA_EXTRA_ARGS: ${LLAMA_EXTRA_ARGS:-}
+    volumes:
+      - ${AIH_STACK_ROOT:?set AIH_STACK_ROOT}/models/llama-cpp:/models
+      - ${AIH_STACK_ROOT:?set AIH_STACK_ROOT}/state:/state
+    healthcheck:
+      test: ["CMD", "sh", "-c", "wget -q -O - http://127.0.0.1:8080/health >/dev/null 2>&1 || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 120s
+
   embeddings:
     build:
       context: ..
@@ -64,6 +101,8 @@ services:
       - ${AIH_STACK_ROOT:?set AIH_STACK_ROOT}/data/telemetry:/data/telemetry
       - ${AIH_STACK_ROOT:?set AIH_STACK_ROOT}/secrets:/run/secrets:ro
     depends_on:
+      llama-cpp:
+        condition: service_started
       postgres:
         condition: service_healthy
       redis:
@@ -114,6 +153,8 @@ services:
       - ${AIH_STACK_ROOT:?set AIH_STACK_ROOT}/data/fine-tuning:/data/fine-tuning
       - ${AIH_STACK_ROOT:?set AIH_STACK_ROOT}/secrets:/run/secrets:ro
     depends_on:
+      llama-cpp:
+        condition: service_started
       qdrant:
         condition: service_healthy
       postgres:

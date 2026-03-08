@@ -30,6 +30,7 @@ class BootstrapTests(unittest.TestCase):
             self.assertTrue((Path(tmp) / "generated" / "compose" / "docker-compose.core.yaml").exists())
             self.assertTrue((Path(tmp) / "generated" / "compose" / "docker-compose.apps.yaml").exists())
             self.assertTrue((Path(tmp) / "generated" / "env" / "stack.env.example").exists())
+            self.assertTrue((Path(tmp) / "generated" / "config" / "llama-cpp.yaml").exists())
             self.assertTrue((Path(tmp) / "state" / "bootstrap.json").exists())
 
     def test_status_reports_ready_services(self) -> None:
@@ -46,6 +47,7 @@ class BootstrapTests(unittest.TestCase):
             )
             payload = json.loads(result.stdout)
             self.assertIn("postgres", payload["ready_services"])
+            self.assertIn("llama_cpp", payload["extracted_services_pending_validation"])
             self.assertIn("embeddings", payload["ready_services"])
             self.assertIn("aidb", payload["extracted_services_pending_validation"])
             self.assertIn("hybrid_coordinator", payload["extracted_services_pending_validation"])

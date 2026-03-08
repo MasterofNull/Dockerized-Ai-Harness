@@ -42,12 +42,30 @@ def validate_compose_services() -> list[CheckResult]:
                 detail="declared in core compose" if service_name in core_services else "missing from core compose",
             )
         )
-    for service_name in ("embeddings", "aidb", "hybrid-coordinator"):
+    for service_name in ("llama-cpp", "embeddings", "aidb", "hybrid-coordinator"):
         results.append(
             CheckResult(
                 name=f"apps-compose:{service_name}",
                 ok=service_name in app_services,
                 detail="declared in app compose" if service_name in app_services else "missing from app compose",
+            )
+        )
+    return results
+
+
+def validate_runtime_contracts() -> list[CheckResult]:
+    results: list[CheckResult] = []
+    for rel in (
+        "services/llama-cpp/Dockerfile",
+        "services/llama-cpp/entrypoint.sh",
+        "config/llama-cpp.yaml",
+    ):
+        path = REPO_ROOT / rel
+        results.append(
+            CheckResult(
+                name=f"runtime-contract:{rel}",
+                ok=path.exists(),
+                detail="present" if path.exists() else "missing",
             )
         )
     return results
@@ -78,6 +96,7 @@ def validate_docker_availability() -> CheckResult:
 def build_report() -> dict[str, Any]:
     checks: list[CheckResult] = []
     checks.extend(validate_compose_services())
+    checks.extend(validate_runtime_contracts())
     checks.extend(validate_python_tree(REPO_ROOT / "services" / "embeddings"))
     checks.extend(validate_python_tree(REPO_ROOT / "services" / "aidb"))
     checks.extend(validate_python_tree(REPO_ROOT / "services" / "hybrid-coordinator"))

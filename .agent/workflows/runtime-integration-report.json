@@ -17,6 +17,11 @@
     },
     {
       "detail": "declared in app compose",
+      "name": "apps-compose:llama-cpp",
+      "ok": true
+    },
+    {
+      "detail": "declared in app compose",
       "name": "apps-compose:embeddings",
       "ok": true
     },
@@ -28,6 +33,21 @@
     {
       "detail": "declared in app compose",
       "name": "apps-compose:hybrid-coordinator",
+      "ok": true
+    },
+    {
+      "detail": "present",
+      "name": "runtime-contract:services/llama-cpp/Dockerfile",
+      "ok": true
+    },
+    {
+      "detail": "present",
+      "name": "runtime-contract:services/llama-cpp/entrypoint.sh",
+      "ok": true
+    },
+    {
+      "detail": "present",
+      "name": "runtime-contract:config/llama-cpp.yaml",
       "ok": true
     },
     {
@@ -392,7 +412,7 @@
   ],
   "summary": {
     "failed_checks": 1,
-    "passed_checks": 76,
-    "total_checks": 77
+    "passed_checks": 80,
+    "total_checks": 81
   }
 }

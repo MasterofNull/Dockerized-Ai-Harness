@@ -10,6 +10,14 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 
 
 class ComposeAssetTests(unittest.TestCase):
+    def test_apps_compose_declares_llama_service(self) -> None:
+        compose_path = REPO_ROOT / "compose" / "docker-compose.apps.yaml"
+        data = yaml.safe_load(compose_path.read_text(encoding="utf-8"))
+        service = data["services"]["llama-cpp"]
+        self.assertEqual(service["build"]["dockerfile"], "services/llama-cpp/Dockerfile")
+        self.assertEqual(service["environment"]["LLAMA_MODEL_ID"], "${LLAMA_MODEL_ID:-qwen2.5-coder-7b}")
+        self.assertIn("${AIH_STACK_ROOT:?set AIH_STACK_ROOT}/models/llama-cpp:/models", service["volumes"])
+
     def test_apps_compose_declares_embeddings_service(self) -> None:
         compose_path = REPO_ROOT / "compose" / "docker-compose.apps.yaml"
         data = yaml.safe_load(compose_path.read_text(encoding="utf-8"))
