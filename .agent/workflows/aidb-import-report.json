@@ -1,0 +1,22 @@
+{
+  "copied_files": 33,
+  "destination": "/tmp/dockerized-ai-harness-aidb-import",
+  "service": "aidb",
+  "skipped_files": [
+    "SECURITY-NOTES.md",
+    "__pycache__",
+    "__pycache__/__init__.cpython-313.pyc",
+    "__pycache__/circuit_breaker.cpython-313.pyc",
+    "__pycache__/health_check.cpython-313.pyc",
+    "__pycache__/issue_tracker.cpython-313.pyc",
+    "__pycache__/mindsdb_client.cpython-313.pyc",
+    "__pycache__/ml_engine.cpython-313.pyc",
+    "__pycache__/schema.cpython-313.pyc",
+    "__pycache__/server.cpython-313.pyc",
+    "__pycache__/settings_loader.cpython-313.pyc",
+    "__pycache__/tool_discovery.cpython-313.pyc",
+    "__pycache__/tool_discovery_daemon.cpython-313.pyc",
+    "__pycache__/vscode_telemetry.cpython-313.pyc"
+  ],
+  "source": "/home/hyperd/Documents/NixOS-Dev-Quick-Deploy/ai-stack/mcp-servers/aidb"
+}

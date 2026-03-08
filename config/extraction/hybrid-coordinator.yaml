@@ -1,0 +1,24 @@
+service: hybrid_coordinator
+status: planned
+source_repo: /home/hyperd/Documents/NixOS-Dev-Quick-Deploy
+source_path: ai-stack/mcp-servers/hybrid-coordinator
+
+dependencies:
+  runtime:
+    - postgres
+    - redis
+    - qdrant
+    - embeddings
+    - aidb
+  optional_runtime:
+    - llama_cpp
+
+blockers:
+  - not yet imported into the standalone repo
+  - likely requires the sanitized import workflow used for large services
+
+promotion_requirements:
+  - extraction manifest reviewed
+  - sanitized import performed
+  - standalone build contract added
+  - syntax validation passes
