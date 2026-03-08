@@ -8,6 +8,7 @@ from .paths import StackPaths
 
 def stack_status(paths: StackPaths, migration: dict[str, Any]) -> dict[str, Any]:
     ready = migration.get("ready_services", [])
+    extracted = migration.get("extracted_services_pending_validation", [])
     pending = migration.get("pending_services", [])
     bootstrap_state = paths.state / "bootstrap.json"
     compose_path = paths.generated / "compose" / "docker-compose.core.yaml"
@@ -21,5 +22,6 @@ def stack_status(paths: StackPaths, migration: dict[str, Any]) -> dict[str, Any]
         "generated_apps_compose_exists": apps_compose_path.exists(),
         "generated_env_exists": env_path.exists(),
         "ready_services": ready if isinstance(ready, list) else [],
+        "extracted_services_pending_validation": extracted if isinstance(extracted, list) else [],
         "pending_services": pending if isinstance(pending, list) else [],
     }

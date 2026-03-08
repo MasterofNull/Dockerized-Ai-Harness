@@ -1,0 +1,40 @@
+service: aidb
+status: planned
+source_repo: /home/hyperd/Documents/NixOS-Dev-Quick-Deploy
+source_path: ai-stack/mcp-servers/aidb
+
+dependencies:
+  runtime:
+    - postgres
+    - redis
+    - qdrant
+    - embeddings
+  optional_runtime:
+    - llama_cpp
+
+upstream_modules:
+  - server.py
+  - settings_loader.py
+  - health_check.py
+  - query_validator.py
+  - tool_discovery.py
+  - tool_discovery_daemon.py
+  - llm_parallel.py
+  - schema.py
+  - ml_engine.py
+  - skills_loader.py
+  - middleware/cache.py
+  - rag/pipeline.py
+
+shared_dependencies:
+  - shared/tool_audit.py
+  - shared/tool_security_auditor.py
+
+blockers:
+  - secret-guard false positives from upstream examples and credential-oriented syntax
+
+promotion_requirements:
+  - sanitized import path defined
+  - standalone build contract added
+  - syntax validation passes
+  - runtime validation passes

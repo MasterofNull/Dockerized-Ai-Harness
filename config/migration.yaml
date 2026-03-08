@@ -6,6 +6,9 @@ ready_services:
   - qdrant
   - embeddings
 
+extracted_services_pending_validation:
+  - aidb_contract
+
 pending_services:
   - llama_cpp
   - aidb
@@ -19,4 +22,6 @@ pending_services:
 notes:
   - Core third-party infrastructure services are declared in the first portable compose slice.
   - The embeddings service has been extracted into this repo as the first migrated application service.
-  - AIDB and hybrid coordinator still need to be migrated into this repo as self-contained build contexts.
+  - AIDB now has a formal extraction contract and dependency manifest in this repo.
+  - Direct AIDB code vendoring remains blocked by the secret guard and needs a sanitized import path.
+  - Hybrid coordinator still needs to be migrated into this repo as a self-contained build context.

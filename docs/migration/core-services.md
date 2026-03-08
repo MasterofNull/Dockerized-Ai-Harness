@@ -22,9 +22,7 @@ These are declared in:
 The following services remain in scope but are not yet self-contained in this
 repo:
 
-- embeddings
 - llama_cpp
-- aidb
 - hybrid_coordinator
 - open_webui
 - mindsdb
@@ -41,3 +39,18 @@ pretending that the application services have already been migrated.
 The embeddings service is the first extracted application-layer service. It
 establishes the pattern for moving service code, shared config helpers, and
 build contexts into this repo incrementally.
+
+## Extraction States
+
+- `ready_services`: extracted and accepted into the current standalone baseline
+- `extracted_services_pending_validation`: vendored and declared locally, but
+  not yet promoted to the ready baseline
+- `pending_services`: not yet extracted into this repo
+
+Current extracted-but-not-yet-ready service:
+
+- `aidb_contract`
+
+`aidb_contract` means the repo now contains the extraction plan and dependency
+inventory for AIDB, but the raw code import still needs a sanitized migration
+path before it can be committed under the active secret guard.

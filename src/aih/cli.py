@@ -118,6 +118,8 @@ def main(argv: list[str] | None = None) -> int:
                 f"stack_root_exists: {status['stack_root_exists']}",
                 f"generated_core_compose_exists: {status['generated_core_compose_exists']}",
                 f"ready_services: {', '.join(status['ready_services']) or 'none'}",
+                "extracted_services_pending_validation: "
+                f"{', '.join(status['extracted_services_pending_validation']) or 'none'}",
                 f"pending_services: {', '.join(status['pending_services']) or 'none'}",
             ]))
         return 0
