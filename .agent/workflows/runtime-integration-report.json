@@ -1,0 +1,398 @@
+{
+  "checks": [
+    {
+      "detail": "declared in core compose",
+      "name": "core-compose:postgres",
+      "ok": true
+    },
+    {
+      "detail": "declared in core compose",
+      "name": "core-compose:redis",
+      "ok": true
+    },
+    {
+      "detail": "declared in core compose",
+      "name": "core-compose:qdrant",
+      "ok": true
+    },
+    {
+      "detail": "declared in app compose",
+      "name": "apps-compose:embeddings",
+      "ok": true
+    },
+    {
+      "detail": "declared in app compose",
+      "name": "apps-compose:aidb",
+      "ok": true
+    },
+    {
+      "detail": "declared in app compose",
+      "name": "apps-compose:hybrid-coordinator",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/embeddings/server.py",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/aidb/__init__.py",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/aidb/circuit_breaker.py",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/aidb/codemachine_client.py",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/aidb/discovery_api.py",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/aidb/discovery_endpoints.py",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/aidb/document_importer.py",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/aidb/garbage_collector.py",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/aidb/gc_worker.py",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/aidb/health_check.py",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/aidb/issue_tracker.py",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/aidb/llama_cpp_tool_agent.py",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/aidb/llm_parallel.py",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/aidb/middleware/__init__.py",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/aidb/middleware/cache.py",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/aidb/mindsdb_client.py",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/aidb/ml_engine.py",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/aidb/parallel_inference.py",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/aidb/query_validator.py",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/aidb/rag/__init__.py",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/aidb/rag/pipeline.py",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/aidb/registry_api.py",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/aidb/schema.py",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/aidb/server.py",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/aidb/settings_loader.py",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/aidb/skills_loader.py",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/aidb/tool_discovery.py",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/aidb/tool_discovery_daemon.py",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/aidb/vscode_telemetry.py",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/hybrid-coordinator/capability_discovery.py",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/hybrid-coordinator/circuit_breaker.py",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/hybrid-coordinator/collections_config.py",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/hybrid-coordinator/config.py",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/hybrid-coordinator/context_compression.py",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/hybrid-coordinator/continuous_learning.py",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/hybrid-coordinator/continuous_learning_daemon.py",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/hybrid-coordinator/coordinator.py",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/hybrid-coordinator/embedder.py",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/hybrid-coordinator/embedding_cache.py",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/hybrid-coordinator/federation_sync.py",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/hybrid-coordinator/garbage_collection.py",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/hybrid-coordinator/garbage_collector.py",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/hybrid-coordinator/harness_eval.py",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/hybrid-coordinator/harness_sdk.py",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/hybrid-coordinator/hints_engine.py",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/hybrid-coordinator/http_server.py",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/hybrid-coordinator/interaction_tracker.py",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/hybrid-coordinator/mcp_handlers.py",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/hybrid-coordinator/memory_manager.py",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/hybrid-coordinator/metrics.py",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/hybrid-coordinator/model_loader.py",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/hybrid-coordinator/multi_turn_context.py",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/hybrid-coordinator/progressive_disclosure.py",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/hybrid-coordinator/prompt_injection.py",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/hybrid-coordinator/query_expansion.py",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/hybrid-coordinator/remote_llm_feedback.py",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/hybrid-coordinator/route_handler.py",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/hybrid-coordinator/search_router.py",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/hybrid-coordinator/semantic_cache.py",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/hybrid-coordinator/server.py",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/hybrid-coordinator/task_classifier.py",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/shared/__init__.py",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/shared/auth_http_client.py",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/shared/circuit_breaker.py",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/shared/config_loader.py",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/shared/ssrf_protection.py",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/shared/stack_settings.py",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/shared/telemetry_privacy.py",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/shared/tool_audit.py",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/shared/tool_security_auditor.py",
+      "ok": true
+    },
+    {
+      "detail": "docker not installed in current environment; runtime container validation skipped",
+      "name": "docker-availability",
+      "ok": false
+    }
+  ],
+  "promotion_decision": "blocked",
+  "runtime_blockers": [
+    "docker not installed in current environment; runtime container validation skipped"
+  ],
+  "summary": {
+    "failed_checks": 1,
+    "passed_checks": 76,
+    "total_checks": 77
+  }
+}

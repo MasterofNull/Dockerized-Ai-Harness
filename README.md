@@ -25,6 +25,7 @@ Extract the portable parts of the existing AI stack from the NixOS-first reposit
 7. Use `compose/docker-compose.core.yaml` as the first portable runtime asset slice.
 8. Use `compose/docker-compose.apps.yaml` for migrated application services.
 9. Use `scripts/import_upstream_service.py` for sanitized large-service imports.
+10. Use `scripts/validate_runtime_slice.py` for backend runtime integration validation.
 
 ## Immediate Next Commands
 
