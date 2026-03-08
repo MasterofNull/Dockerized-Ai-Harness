@@ -17,6 +17,11 @@
     },
     {
       "detail": "declared in app compose",
+      "name": "apps-compose:dashboard",
+      "ok": true
+    },
+    {
+      "detail": "declared in app compose",
       "name": "apps-compose:health-monitor",
       "ok": true
     },
@@ -43,6 +48,36 @@
     {
       "detail": "declared in app compose",
       "name": "apps-compose:hybrid-coordinator",
+      "ok": true
+    },
+    {
+      "detail": "present",
+      "name": "runtime-contract:services/dashboard/Dockerfile",
+      "ok": true
+    },
+    {
+      "detail": "present",
+      "name": "runtime-contract:services/dashboard/server.py",
+      "ok": true
+    },
+    {
+      "detail": "present",
+      "name": "runtime-contract:services/dashboard/requirements.txt",
+      "ok": true
+    },
+    {
+      "detail": "present",
+      "name": "runtime-contract:services/dashboard/static/index.html",
+      "ok": true
+    },
+    {
+      "detail": "present",
+      "name": "runtime-contract:config/extraction/dashboard.yaml",
+      "ok": true
+    },
+    {
+      "detail": "present",
+      "name": "runtime-contract:config/dashboard.yaml",
       "ok": true
     },
     {
@@ -103,6 +138,11 @@
     {
       "detail": "present",
       "name": "runtime-contract:config/llama-cpp.yaml",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/dashboard/server.py",
       "ok": true
     },
     {
@@ -477,7 +517,7 @@
   ],
   "summary": {
     "failed_checks": 1,
-    "passed_checks": 93,
-    "total_checks": 94
+    "passed_checks": 101,
+    "total_checks": 102
   }
 }

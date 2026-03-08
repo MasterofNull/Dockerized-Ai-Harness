@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dockerized AI Harness Dashboard</title>
+    <style>
+      :root {
+        --paper: #efe6d6;
+        --ink: #1f1a16;
+        --oxide: #b5512d;
+        --brass: #bc9a5f;
+        --teal: #1b6b73;
+        --olive: #5d6847;
+        --panel: rgba(255, 248, 236, 0.78);
+        --line: rgba(31, 26, 22, 0.14);
+        --shadow: 0 24px 80px rgba(48, 30, 13, 0.16);
+      }
+
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at top left, rgba(188, 154, 95, 0.28), transparent 36%),
+          radial-gradient(circle at bottom right, rgba(27, 107, 115, 0.24), transparent 32%),
+          linear-gradient(135deg, #f8f1e4 0%, var(--paper) 100%);
+        font-family: Georgia, "Times New Roman", serif;
+      }
+
+      .grain::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(0, 0, 0, 0.02) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(0, 0, 0, 0.02) 1px, transparent 1px);
+        background-size: 5px 5px, 5px 5px;
+        pointer-events: none;
+        opacity: 0.38;
+      }
+
+      .shell {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 28px 20px 72px;
+      }
+
+      .hero {
+        display: grid;
+        gap: 18px;
+        padding: 28px;
+        border: 1px solid var(--line);
+        background: var(--panel);
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(14px);
+      }
+
+      .kicker {
+        font-size: 12px;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--oxide);
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(2.5rem, 6vw, 5.2rem);
+        line-height: 0.95;
+        max-width: 10ch;
+      }
+
+      .lede {
+        margin: 0;
+        max-width: 58ch;
+        font-size: 1.05rem;
+        line-height: 1.6;
+      }
+
+      .ribbon {
+        display: inline-flex;
+        gap: 10px;
+        align-items: center;
+        padding: 10px 14px;
+        border: 1px solid rgba(181, 81, 45, 0.22);
+        background: rgba(181, 81, 45, 0.08);
+        color: var(--oxide);
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 18px;
+        margin-top: 22px;
+      }
+
+      .panel {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        padding: 18px;
+        box-shadow: var(--shadow);
+      }
+
+      .metric {
+        display: grid;
+        gap: 6px;
+      }
+
+      .metric strong {
+        font-size: 2rem;
+        font-weight: 600;
+      }
+
+      .services {
+        display: grid;
+        gap: 12px;
+      }
+
+      .service {
+        display: grid;
+        gap: 4px;
+        padding: 12px 14px;
+        border-left: 4px solid var(--brass);
+        background: rgba(255,255,255,0.45);
+      }
+
+      .service.offline { border-left-color: var(--oxide); }
+      .service.degraded { border-left-color: var(--teal); }
+      .service.online { border-left-color: var(--olive); }
+
+      .muted { color: rgba(31, 26, 22, 0.68); }
+      .small { font-size: 0.9rem; }
+
+      @media (max-width: 700px) {
+        .shell { padding: 16px 14px 56px; }
+        .hero { padding: 20px; }
+      }
+    </style>
+  </head>
+  <body class="grain">
+    <main class="shell">
+      <section class="hero">
+        <div class="kicker">Control Surface / Standalone Harness</div>
+        <h1 id="title">Dockerized AI Harness</h1>
+        <p class="lede">
+          A field-manual style dashboard for the portable control plane. It reads the management API and
+          health monitor directly, so operators and agents share the same live picture of stack state.
+        </p>
+        <div class="ribbon" id="summary">Loading local stack telemetry...</div>
+      </section>
+
+      <section class="grid" id="top-metrics"></section>
+
+      <section class="grid">
+        <article class="panel">
+          <h2>Migration Surface</h2>
+          <div class="services" id="migration-list"></div>
+        </article>
+        <article class="panel">
+          <h2>Service Health</h2>
+          <div class="services" id="health-list"></div>
+        </article>
+      </section>
+    </main>
+    <script>
+      const metricRoot = document.getElementById("top-metrics");
+      const migrationRoot = document.getElementById("migration-list");
+      const healthRoot = document.getElementById("health-list");
+      const summary = document.getElementById("summary");
+      const title = document.getElementById("title");
+
+      function metricCard(label, value, note) {
+        const card = document.createElement("article");
+        card.className = "panel metric";
+        card.innerHTML = `<span class="muted small">${label}</span><strong>${value}</strong><span class="muted small">${note}</span>`;
+        return card;
+      }
+
+      function serviceCard(name, status, detail) {
+        const card = document.createElement("article");
+        card.className = `service ${status}`;
+        card.innerHTML = `<strong>${name}</strong><span class="small muted">${status}</span><span class="small">${detail}</span>`;
+        return card;
+      }
+
+      async function load() {
+        const response = await fetch("/api/overview");
+        const payload = await response.json();
+        title.textContent = payload.title || "Dockerized AI Harness";
+
+        const status = payload.management_status || {};
+        const health = payload.health_report || {};
+        const ready = status.ready_services || [];
+        const extracted = status.extracted_services_pending_validation || [];
+        const pending = status.pending_services || [];
+        const services = health.services || [];
+
+        summary.textContent = `${ready.length} ready / ${extracted.length} extracted / ${pending.length} pending`;
+
+        metricRoot.replaceChildren(
+          metricCard("Ready Services", ready.length, "runtime-validated or portable core"),
+          metricCard("Extracted Pending", extracted.length, "awaiting container-runtime promotion"),
+          metricCard("Offline Services", health.offline ?? "?", "reported by bounded health monitor"),
+          metricCard("Probe Registry", services.length, "services tracked by the standalone monitor")
+        );
+
+        migrationRoot.replaceChildren(
+          ...ready.map((item) => serviceCard(item, "online", "declared ready")),
+          ...extracted.map((item) => serviceCard(item, "degraded", "pending runtime validation")),
+          ...pending.map((item) => serviceCard(item, "offline", "not yet migrated"))
+        );
+
+        healthRoot.replaceChildren(
+          ...services.map((item) =>
+            serviceCard(
+              item.name || item.service,
+              item.status || "offline",
+              item.remediation?.action ? `remediation: ${item.remediation.action}` : "no remediation data"
+            )
+          )
+        );
+      }
+
+      load().catch((error) => {
+        summary.textContent = "Dashboard data unavailable";
+        healthRoot.replaceChildren(serviceCard("dashboard", "offline", error.message));
+      });
+    </script>
+  </body>
+</html>

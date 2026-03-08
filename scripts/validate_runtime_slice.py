@@ -42,7 +42,7 @@ def validate_compose_services() -> list[CheckResult]:
                 detail="declared in core compose" if service_name in core_services else "missing from core compose",
             )
         )
-    for service_name in ("health-monitor", "management-api", "llama-cpp", "embeddings", "aidb", "hybrid-coordinator"):
+    for service_name in ("dashboard", "health-monitor", "management-api", "llama-cpp", "embeddings", "aidb", "hybrid-coordinator"):
         results.append(
             CheckResult(
                 name=f"apps-compose:{service_name}",
@@ -56,6 +56,12 @@ def validate_compose_services() -> list[CheckResult]:
 def validate_runtime_contracts() -> list[CheckResult]:
     results: list[CheckResult] = []
     for rel in (
+        "services/dashboard/Dockerfile",
+        "services/dashboard/server.py",
+        "services/dashboard/requirements.txt",
+        "services/dashboard/static/index.html",
+        "config/extraction/dashboard.yaml",
+        "config/dashboard.yaml",
         "services/health-monitor/Dockerfile",
         "services/health-monitor/server.py",
         "services/health-monitor/requirements.txt",
@@ -106,6 +112,7 @@ def build_report() -> dict[str, Any]:
     checks: list[CheckResult] = []
     checks.extend(validate_compose_services())
     checks.extend(validate_runtime_contracts())
+    checks.extend(validate_python_tree(REPO_ROOT / "services" / "dashboard"))
     checks.extend(validate_python_tree(REPO_ROOT / "services" / "health-monitor"))
     checks.extend(validate_python_tree(REPO_ROOT / "services" / "management-api"))
     checks.extend(validate_python_tree(REPO_ROOT / "services" / "embeddings"))

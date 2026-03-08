@@ -1,0 +1,13 @@
+schema_version: 1
+
+dashboard:
+  title: Dockerized AI Harness
+  mode: command-center
+  bind_host: 127.0.0.1
+  port: 8888
+  failure_policy: non_blocking
+
+data_sources:
+  management_status_url: http://management-api:8787/v1/status
+  management_config_url: http://management-api:8787/v1/config
+  health_report_url: http://health-monitor:8095/v1/report

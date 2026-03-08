@@ -1,0 +1,16 @@
+service: dashboard
+source_of_truth:
+  upstream_refs:
+    - /home/hyperd/Documents/NixOS-Dev-Quick-Deploy/dashboard
+    - /home/hyperd/Documents/NixOS-Dev-Quick-Deploy/docs/DASHBOARD-VISUAL-GUIDE.md
+  standalone_files:
+    - compose/docker-compose.apps.yaml
+    - config/dashboard.yaml
+    - services/dashboard/Dockerfile
+    - services/dashboard/requirements.txt
+    - services/dashboard/server.py
+    - services/dashboard/static/index.html
+status: extracted_pending_validation
+notes:
+  - Standalone dashboard reads only from the new management API and health monitor surfaces.
+  - Dashboard is non-blocking by design and can fail independently without blocking the rest of the stack.
