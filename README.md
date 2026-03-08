@@ -25,6 +25,14 @@
 </p>
 
 <p align="center">
+  <img alt="Platform Linux macOS WSL2" src="https://img.shields.io/badge/Platforms-Linux%20%7C%20macOS%20%7C%20WSL2-3b82f6?style=flat-square" />
+  <img alt="Runtime Docker Compose" src="https://img.shields.io/badge/Runtime-Docker%20Compose-0ea5e9?style=flat-square" />
+  <img alt="Control Plane Python CLI" src="https://img.shields.io/badge/Control%20Plane-Python%20CLI-10b981?style=flat-square" />
+  <img alt="Security TLS First" src="https://img.shields.io/badge/Security-TLS%20First-f59e0b?style=flat-square" />
+  <img alt="Acceleration GPU Preferred" src="https://img.shields.io/badge/Acceleration-GPU%20Preferred-ef4444?style=flat-square" />
+</p>
+
+<p align="center">
   <a href="https://github.com/sponsors/MasterofNull"><strong>Sponsor on GitHub</strong></a>
   ·
   <a href="https://ko-fi.com/MasterofNull"><strong>Support on Ko-fi</strong></a>
@@ -46,6 +54,17 @@
 
 ---
 
+<p align="center">
+  <strong>Quick Nav</strong><br />
+  <a href="#what-this-project-is">Overview</a> ·
+  <a href="#what-makes-the-harness-notable">Why It Matters</a> ·
+  <a href="#major-harness-capabilities">Capabilities</a> ·
+  <a href="#design-priorities">Design</a> ·
+  <a href="#current-repository-status">Status</a> ·
+  <a href="#how-to-use-it">Usage</a> ·
+  <a href="#support-the-project">Support</a>
+</p>
+
 ## What This Project Is
 
 `Dockerized-AI-Harness` is the standalone, system-agnostic successor to the AI harness that originally lived inside the NixOS-first `NixOS-Dev-Quick-Deploy` repo.
@@ -59,6 +78,18 @@ The goal is not to build another toy compose bundle. The goal is to turn the exi
 - support bounded self-healing, updates, backup, restore, and uninstall workflows
 
 This repository is the extraction target for that work.
+
+## At A Glance
+
+| Signal | Value |
+| --- | --- |
+| Audience | Operators, builders, power users, and AI agents |
+| Primary interface | `./scripts/aih` Python management CLI |
+| Runtime model | Declarative Compose layers plus generated config contracts |
+| Persistence model | Centralized host-directory stack root |
+| Security model | Localhost-first, TLS-oriented, authenticated control surfaces |
+| Current maturity | Structurally migrated, pending full runtime promotion |
+| Current hard gate | Container runtime validation is not available in this environment |
 
 ## Identity
 
@@ -175,6 +206,9 @@ The harness is intentionally trying to preserve advanced behavior without recrea
 
 The declaration phase is complete. The repository now contains portable contracts or extracted service trees for the full target stack.
 
+> [!IMPORTANT]
+> Structural migration is in place. Runtime promotion is still gated on validating the stack on a machine with a working container runtime.
+
 ### Ready portable services
 
 - `postgres`
@@ -258,6 +292,22 @@ The generated stack root is designed to centralize:
 - `certs`
 - `backups`
 
+## Support The Project
+
+If this harness is useful to you, support helps fund the deeper work: cross-platform runtime validation, self-healing workflows, backup and restore automation, agent tooling, and the rest of the standalone migration effort.
+
+<p align="center">
+  <a href="https://github.com/sponsors/MasterofNull">
+    <img alt="Sponsor on GitHub" src="https://img.shields.io/badge/Sponsor%20on-GitHub-181717?style=for-the-badge&logo=github" />
+  </a>
+  <a href="https://ko-fi.com/MasterofNull">
+    <img alt="Support on Ko-fi" src="https://img.shields.io/badge/Support%20on-Ko--fi-ff5f5f?style=for-the-badge&logo=ko-fi&logoColor=white" />
+  </a>
+  <a href="https://github.com/MasterofNull/Hyper-NixOS#-support--donations">
+    <img alt="Funding and Donations" src="https://img.shields.io/badge/Funding%20%26%20Donations-Indie%20Infra-bc9a5f?style=for-the-badge" />
+  </a>
+</p>
+
 ## New User Guidance
 
 If you are new to this repo, start here:
@@ -267,6 +317,9 @@ If you are new to this repo, start here:
 3. Run `./scripts/aih --format json status`.
 4. Run the test suite.
 5. Review the migration contracts under [`docs/migration/`](docs/migration/runtime-integration.md).
+
+> [!TIP]
+> Treat this repository as an operator system, not a single-app project. Start with the control plane and contracts first, then move outward into the individual services.
 
 ## AI Agent Guidance
 
@@ -321,4 +374,6 @@ This harness is meant to look and behave like operator infrastructure:
 
 ---
 
-Built as a standalone deployment surface for a full local AI stack, not just a compose demo.
+<p align="center">
+  <strong>Built as a standalone deployment surface for a full local AI stack, not just a compose demo.</strong>
+</p>
