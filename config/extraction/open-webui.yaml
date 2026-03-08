@@ -1,8 +1,8 @@
 service: open_webui
 source_of_truth:
   upstream_refs:
-    - /home/hyperd/Documents/NixOS-Dev-Quick-Deploy/archive/podman-legacy-2026-01/local-ai-stack/docker-compose.yml
-    - /home/hyperd/Documents/NixOS-Dev-Quick-Deploy/dashboard/backend/api/config/service_endpoints.py
+    - <source-repo>/archive/podman-legacy-2026-01/local-ai-stack/docker-compose.yml
+    - <source-repo>/dashboard/backend/api/config/service_endpoints.py
   standalone_files:
     - compose/docker-compose.apps.yaml
     - config/open-webui.yaml

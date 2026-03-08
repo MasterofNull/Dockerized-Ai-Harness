@@ -2,8 +2,8 @@
 
 ## 1. Executive Summary
 - Goal: convert the current AI stack harness into a standalone, system-agnostic deployment that can be quickly deployed on Linux, macOS, or Windows hosts with Docker support
-- Owner: hyperd
-- Source system: `/home/hyperd/Documents/NixOS-Dev-Quick-Deploy`
+- Owner: `<repo-owner>`
+- Source system: `NixOS-Dev-Quick-Deploy`
 - Problem: the current AI stack is coupled to NixOS modules, systemd units, and repo-local assumptions that make fast reuse on arbitrary systems difficult
 - MVP outcome: a portable repository that can bring up the core AI stack with `docker compose up`, document required host prerequisites, and provide repeatable verify and rollback commands
 

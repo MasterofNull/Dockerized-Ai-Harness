@@ -349,7 +349,7 @@ git status --short
 This repo preserves the migration trail instead of pretending it appeared fully formed.
 
 - Original bootstrap README content is preserved in [`docs/archive/original-project-init-readme.md`](docs/archive/original-project-init-readme.md).
-- The upstream source repo remains `/home/hyperd/Documents/NixOS-Dev-Quick-Deploy`.
+- The upstream source repo remains the original `NixOS-Dev-Quick-Deploy` project.
 - Large upstream service trees were imported with `scripts/import_upstream_service.py`.
 - Runtime validation evidence is tracked in `.agent/workflows/`.
 

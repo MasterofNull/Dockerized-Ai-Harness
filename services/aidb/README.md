@@ -242,7 +242,7 @@ cd ai-stack/mcp-servers/aidb
 pip install -r requirements.txt
 
 # Set environment variables
-export DATABASE_URL=postgresql://mcp:password@localhost:5432/mcp
+export DATABASE_URL=postgresql://<db-user>:<db-password>@localhost:5432/<db-name>
 export REDIS_URL=redis://localhost:6379
 export QDRANT_URL=http://localhost:6333
 

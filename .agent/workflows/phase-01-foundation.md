@@ -37,8 +37,8 @@ Create the migration baseline for a portable AI harness before any service porti
   - `.agent/workflows/phase-01-foundation.md`
   - `README.md`
 - Commands run:
-  - `scripts/ai/aqd workflows project-init --target /home/hyperd/Documents/Dockerized-Ai-Harness ...`
+  - `scripts/ai/aqd workflows project-init --target <standalone-repo-root> ...`
 - Test output:
   - project scaffold created successfully
 - Rollback command:
-  - `rm -rf /home/hyperd/Documents/Dockerized-Ai-Harness/{.agent,.agents,.claude,.vscode,.git}`
+  - `rm -rf <standalone-repo-root>/{.agent,.agents,.claude,.vscode,.git}`

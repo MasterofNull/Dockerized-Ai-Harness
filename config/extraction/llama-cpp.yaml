@@ -1,8 +1,8 @@
 service: llama_cpp
 source_of_truth:
   upstream_refs:
-    - /home/hyperd/Documents/NixOS-Dev-Quick-Deploy/archive/podman-legacy-2026-01/local-ai-stack/docker-compose.yml
-    - /home/hyperd/Documents/NixOS-Dev-Quick-Deploy/docs/development/AI-STACK-CONTAINER-SPINOFF.md
+    - <source-repo>/archive/podman-legacy-2026-01/local-ai-stack/docker-compose.yml
+    - <source-repo>/docs/development/AI-STACK-CONTAINER-SPINOFF.md
   standalone_files:
     - compose/docker-compose.apps.yaml
     - services/llama-cpp/Dockerfile

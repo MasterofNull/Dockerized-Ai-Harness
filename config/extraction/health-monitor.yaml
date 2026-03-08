@@ -1,8 +1,8 @@
 service: health_monitor
 source_of_truth:
   upstream_refs:
-    - /home/hyperd/Documents/NixOS-Dev-Quick-Deploy/ai-stack/mcp-servers/health-monitor/server.py
-    - /home/hyperd/Documents/NixOS-Dev-Quick-Deploy/ai-stack/mcp-servers/health-monitor/self_healing_daemon.py
+    - <source-repo>/ai-stack/mcp-servers/health-monitor/server.py
+    - <source-repo>/ai-stack/mcp-servers/health-monitor/self_healing_daemon.py
   standalone_files:
     - compose/docker-compose.apps.yaml
     - config/health-monitor.yaml

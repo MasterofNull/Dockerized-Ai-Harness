@@ -1,8 +1,8 @@
 service: dashboard
 source_of_truth:
   upstream_refs:
-    - /home/hyperd/Documents/NixOS-Dev-Quick-Deploy/dashboard
-    - /home/hyperd/Documents/NixOS-Dev-Quick-Deploy/docs/DASHBOARD-VISUAL-GUIDE.md
+    - <source-repo>/dashboard
+    - <source-repo>/docs/DASHBOARD-VISUAL-GUIDE.md
   standalone_files:
     - compose/docker-compose.apps.yaml
     - config/dashboard.yaml

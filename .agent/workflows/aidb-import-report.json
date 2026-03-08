@@ -1,6 +1,6 @@
 {
   "copied_files": 33,
-  "destination": "/home/hyperd/Documents/Dockerized-Ai-Harness/services/aidb",
+  "destination": "<repo-root>/services/aidb",
   "service": "aidb",
   "skipped_files": [
     "SECURITY-NOTES.md",
@@ -18,5 +18,5 @@
     "__pycache__/tool_discovery_daemon.cpython-313.pyc",
     "__pycache__/vscode_telemetry.cpython-313.pyc"
   ],
-  "source": "/home/hyperd/Documents/NixOS-Dev-Quick-Deploy/ai-stack/mcp-servers/aidb"
+  "source": "<source-repo>/ai-stack/mcp-servers/aidb"
 }

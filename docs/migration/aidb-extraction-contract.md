@@ -16,7 +16,7 @@ land the current repository-safe AIDB tree.
 
 ## Source Location
 
-`/home/hyperd/Documents/NixOS-Dev-Quick-Deploy/ai-stack/mcp-servers/aidb`
+`<source-repo>/ai-stack/mcp-servers/aidb`
 
 ## Runtime Role
 

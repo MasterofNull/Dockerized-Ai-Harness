@@ -1,6 +1,6 @@
 service: aidb
 status: imported_sanitized_pending_validation
-source_repo: /home/hyperd/Documents/NixOS-Dev-Quick-Deploy
+source_repo: <source-repo>
 source_path: ai-stack/mcp-servers/aidb
 
 dependencies:

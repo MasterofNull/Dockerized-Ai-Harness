@@ -1,6 +1,6 @@
 {
   "copied_files": 43,
-  "destination": "/home/hyperd/Documents/Dockerized-Ai-Harness/services/hybrid-coordinator",
+  "destination": "<repo-root>/services/hybrid-coordinator",
   "service": "hybrid-coordinator",
   "skipped_files": [
     "__pycache__",
@@ -33,5 +33,5 @@
     "__pycache__/server.cpython-313.pyc",
     "__pycache__/task_classifier.cpython-313.pyc"
   ],
-  "source": "/home/hyperd/Documents/NixOS-Dev-Quick-Deploy/ai-stack/mcp-servers/hybrid-coordinator"
+  "source": "<source-repo>/ai-stack/mcp-servers/hybrid-coordinator"
 }

@@ -1,6 +1,6 @@
 # Dockerized AI Harness
 
-This repository was bootstrapped with `scripts/ai/aqd workflows project-init` to become the standalone, system-agnostic successor to the AI stack currently embedded in `/home/hyperd/Documents/NixOS-Dev-Quick-Deploy`.
+This repository was bootstrapped with `scripts/ai/aqd workflows project-init` to become the standalone, system-agnostic successor to the AI stack currently embedded in the original `NixOS-Dev-Quick-Deploy` source repo.
 
 ## Current Goal
 
@@ -21,7 +21,7 @@ Extract the portable parts of the existing AI stack from the NixOS-first reposit
 3. Review the control-plane plan in `.agents/plans/phase-02-control-plane.md`.
 4. Use `config/stack.yaml` as the initial standalone source of truth.
 5. Build migration slices against the Python control plane under `src/`.
-6. Inventory and port source services from `/home/hyperd/Documents/NixOS-Dev-Quick-Deploy` in validated slices.
+6. Inventory and port source services from the original `NixOS-Dev-Quick-Deploy` repo in validated slices.
 7. Use `compose/docker-compose.core.yaml` as the first portable runtime asset slice.
 8. Use `compose/docker-compose.apps.yaml` for migrated application services.
 9. Use `scripts/import_upstream_service.py` for sanitized large-service imports.
@@ -47,4 +47,4 @@ If you want to drive the guided API-assisted workflow later, set `HYBRID_URL` an
 
 Until standalone assets are added here, the implementation source of truth remains the upstream stack in:
 
-`/home/hyperd/Documents/NixOS-Dev-Quick-Deploy`
+`<source-repo-root>`

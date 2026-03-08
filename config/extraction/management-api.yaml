@@ -1,8 +1,8 @@
 service: management_api
 source_of_truth:
   upstream_refs:
-    - /home/hyperd/Documents/Dockerized-Ai-Harness/config/stack.yaml
-    - /home/hyperd/Documents/Dockerized-Ai-Harness/src/aih/cli.py
+    - config/stack.yaml
+    - src/aih/cli.py
   standalone_files:
     - compose/docker-compose.apps.yaml
     - services/management-api/Dockerfile

@@ -2,7 +2,7 @@
 
 Date: 2026-03-08
 Status: Approved
-Owner: hyperd
+Owner: <repo-owner>
 
 ## Purpose
 

@@ -6,7 +6,7 @@ This file provides guidance to Claude Code when working in this generated reposi
 
 Project: Dockerized-Ai-Harness
 Goal: convert the current AI stack harness into a standalone system-agnostic deployment that can be quickly deployed on any system
-Owner: hyperd
+Owner: <repo-owner>
 Stack: docker-compose+python+shell+optional-local-model-runtime
 
 ## Commands
