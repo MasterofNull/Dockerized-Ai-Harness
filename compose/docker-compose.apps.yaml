@@ -1,4 +1,34 @@
 services:
+  management-api:
+    build:
+      context: ..
+      dockerfile: services/management-api/Dockerfile
+    restart: unless-stopped
+    ports:
+      - "${MANAGEMENT_API_BIND_HOST:-127.0.0.1}:8787:8787"
+    environment:
+      AIH_STACK_ROOT: /stack
+      MANAGEMENT_API_HOST: 0.0.0.0
+      MANAGEMENT_API_PORT: 8787
+      MANAGEMENT_API_AUTH_FILE: /run/secrets/management_api_auth_value
+      MANAGEMENT_TLS_ENABLED: ${MANAGEMENT_TLS_ENABLED:-false}
+      MANAGEMENT_TLS_CERT_FILE: /run/certs/localhost.pem
+      MANAGEMENT_TLS_KEY_FILE: /run/certs/localhost-key.pem
+      MANAGEMENT_CONFIG_PATH: /stack/generated/config/stack.yaml
+      MANAGEMENT_MIGRATION_PATH: /stack/generated/config/migration.yaml
+    volumes:
+      - ${AIH_STACK_ROOT:?set AIH_STACK_ROOT}/state:/stack/state:ro
+      - ${AIH_STACK_ROOT:?set AIH_STACK_ROOT}/generated:/stack/generated:ro
+      - ${AIH_STACK_ROOT:?set AIH_STACK_ROOT}/logs:/stack/logs:ro
+      - ${AIH_STACK_ROOT:?set AIH_STACK_ROOT}/secrets:/run/secrets:ro
+      - ${AIH_STACK_ROOT:?set AIH_STACK_ROOT}/certs:/run/certs:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; import sys; r=urllib.request.urlopen('http://127.0.0.1:8787/health', timeout=5); sys.exit(0 if r.status == 200 else 1)"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 20s
+
   llama-cpp:
     build:
       context: ..
@@ -101,6 +131,8 @@ services:
       - ${AIH_STACK_ROOT:?set AIH_STACK_ROOT}/data/telemetry:/data/telemetry
       - ${AIH_STACK_ROOT:?set AIH_STACK_ROOT}/secrets:/run/secrets:ro
     depends_on:
+      management-api:
+        condition: service_started
       llama-cpp:
         condition: service_started
       postgres:
@@ -153,6 +185,8 @@ services:
       - ${AIH_STACK_ROOT:?set AIH_STACK_ROOT}/data/fine-tuning:/data/fine-tuning
       - ${AIH_STACK_ROOT:?set AIH_STACK_ROOT}/secrets:/run/secrets:ro
     depends_on:
+      management-api:
+        condition: service_started
       llama-cpp:
         condition: service_started
       qdrant:

@@ -1,0 +1,15 @@
+service: management_api
+source_of_truth:
+  upstream_refs:
+    - /home/hyperd/Documents/Dockerized-Ai-Harness/config/stack.yaml
+    - /home/hyperd/Documents/Dockerized-Ai-Harness/src/aih/cli.py
+  standalone_files:
+    - compose/docker-compose.apps.yaml
+    - services/management-api/Dockerfile
+    - services/management-api/requirements.txt
+    - services/management-api/server.py
+    - docs/migration/management-api-runtime-contract.md
+status: extracted_pending_validation
+notes:
+  - Management API is a standalone control-plane service for localhost-only authenticated status and config visibility.
+  - TLS activates only when the shared bootstrap certificate material is present.

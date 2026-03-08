@@ -17,6 +17,11 @@
     },
     {
       "detail": "declared in app compose",
+      "name": "apps-compose:management-api",
+      "ok": true
+    },
+    {
+      "detail": "declared in app compose",
       "name": "apps-compose:llama-cpp",
       "ok": true
     },
@@ -37,6 +42,26 @@
     },
     {
       "detail": "present",
+      "name": "runtime-contract:services/management-api/Dockerfile",
+      "ok": true
+    },
+    {
+      "detail": "present",
+      "name": "runtime-contract:services/management-api/server.py",
+      "ok": true
+    },
+    {
+      "detail": "present",
+      "name": "runtime-contract:services/management-api/requirements.txt",
+      "ok": true
+    },
+    {
+      "detail": "present",
+      "name": "runtime-contract:config/extraction/management-api.yaml",
+      "ok": true
+    },
+    {
+      "detail": "present",
       "name": "runtime-contract:services/llama-cpp/Dockerfile",
       "ok": true
     },
@@ -48,6 +73,11 @@
     {
       "detail": "present",
       "name": "runtime-contract:config/llama-cpp.yaml",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/management-api/server.py",
       "ok": true
     },
     {
@@ -412,7 +442,7 @@
   ],
   "summary": {
     "failed_checks": 1,
-    "passed_checks": 80,
-    "total_checks": 81
+    "passed_checks": 86,
+    "total_checks": 87
   }
 }

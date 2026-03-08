@@ -44,11 +44,15 @@ def materialize_runtime_assets(paths: StackPaths) -> dict[str, str]:
     apps_compose_src = root / "compose" / "docker-compose.apps.yaml"
     env_src = root / "config" / "stack.env.example"
     llama_contract_src = root / "config" / "llama-cpp.yaml"
+    stack_config_src = root / "config" / "stack.yaml"
+    migration_src = root / "config" / "migration.yaml"
 
     compose_dest = paths.generated / "compose" / "docker-compose.core.yaml"
     apps_compose_dest = paths.generated / "compose" / "docker-compose.apps.yaml"
     env_dest = paths.generated / "env" / "stack.env.example"
     llama_contract_dest = paths.generated / "config" / "llama-cpp.yaml"
+    stack_config_dest = paths.generated / "config" / "stack.yaml"
+    migration_dest = paths.generated / "config" / "migration.yaml"
 
     compose_dest.parent.mkdir(parents=True, exist_ok=True)
     env_dest.parent.mkdir(parents=True, exist_ok=True)
@@ -58,12 +62,16 @@ def materialize_runtime_assets(paths: StackPaths) -> dict[str, str]:
     shutil.copyfile(apps_compose_src, apps_compose_dest)
     shutil.copyfile(env_src, env_dest)
     shutil.copyfile(llama_contract_src, llama_contract_dest)
+    shutil.copyfile(stack_config_src, stack_config_dest)
+    shutil.copyfile(migration_src, migration_dest)
 
     return {
         "compose": str(compose_dest),
         "apps_compose": str(apps_compose_dest),
         "env_example": str(env_dest),
         "llama_contract": str(llama_contract_dest),
+        "stack_config": str(stack_config_dest),
+        "migration": str(migration_dest),
     }
 
 
