@@ -1,4 +1,34 @@
 services:
+  mindsdb:
+    image: ${MINDSDB_IMAGE:-docker.io/mindsdb/mindsdb@sha256:5248b7f9b8f1c92e4ca526617842407d87af48cb094e85ee32b2521acf4b4f92}
+    restart: unless-stopped
+    ports:
+      - "${MINDSDB_BIND_HOST:-127.0.0.1}:47334:47334"
+      - "${MINDSDB_GUI_BIND_HOST:-127.0.0.1}:7735:7735"
+    volumes:
+      - ${AIH_STACK_ROOT:?set AIH_STACK_ROOT}/data/mindsdb:/root/mindsdb_storage
+    environment:
+      MINDSDB_STORAGE_DIR: /root/mindsdb_storage
+      MINDSDB_API_HOST: 0.0.0.0
+      MINDSDB_API_PORT: 47334
+      MINDSDB_GUI_HOST: 0.0.0.0
+      MINDSDB_GUI_PORT: 7735
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; import sys; r=urllib.request.urlopen('http://127.0.0.1:47334/api/util/ping', timeout=5); sys.exit(0 if r.status == 200 else 1)"]
+      interval: 30s
+      timeout: 10s
+      retries: 8
+      start_period: 90s
+
   open-webui:
     image: ${OPEN_WEBUI_IMAGE:-ghcr.io/open-webui/open-webui@sha256:18c1475e636245e2f439b59b4a2b38e1965c881856092d21e5efc38da7e1dac3}
     restart: unless-stopped

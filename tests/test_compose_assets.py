@@ -10,6 +10,14 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 
 
 class ComposeAssetTests(unittest.TestCase):
+    def test_apps_compose_declares_mindsdb_service(self) -> None:
+        compose_path = REPO_ROOT / "compose" / "docker-compose.apps.yaml"
+        data = yaml.safe_load(compose_path.read_text(encoding="utf-8"))
+        service = data["services"]["mindsdb"]
+        self.assertIn("docker.io/mindsdb/mindsdb@", service["image"])
+        self.assertEqual(service["environment"]["MINDSDB_STORAGE_DIR"], "/root/mindsdb_storage")
+        self.assertIn("${AIH_STACK_ROOT:?set AIH_STACK_ROOT}/data/mindsdb:/root/mindsdb_storage", service["volumes"])
+
     def test_apps_compose_declares_open_webui_service(self) -> None:
         compose_path = REPO_ROOT / "compose" / "docker-compose.apps.yaml"
         data = yaml.safe_load(compose_path.read_text(encoding="utf-8"))

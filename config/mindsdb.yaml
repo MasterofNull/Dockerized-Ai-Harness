@@ -1,0 +1,15 @@
+schema_version: 1
+
+runtime:
+  image: docker.io/mindsdb/mindsdb@sha256:5248b7f9b8f1c92e4ca526617842407d87af48cb094e85ee32b2521acf4b4f92
+  bind_host: 127.0.0.1
+  api_port: 47334
+  gui_port: 7735
+  failure_policy: non_blocking
+
+integration:
+  storage_dir: /root/mindsdb_storage
+  postgres_host: postgres
+  postgres_port: 5432
+  redis_host: redis
+  redis_port: 6379
