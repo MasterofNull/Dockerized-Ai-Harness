@@ -48,7 +48,7 @@ class BootstrapTests(unittest.TestCase):
             self.assertIn("postgres", payload["ready_services"])
             self.assertIn("embeddings", payload["ready_services"])
             self.assertIn("aidb", payload["extracted_services_pending_validation"])
-            self.assertIn("hybrid_coordinator", payload["pending_services"])
+            self.assertIn("hybrid_coordinator", payload["extracted_services_pending_validation"])
 
 
 if __name__ == "__main__":

@@ -1,5 +1,5 @@
 service: hybrid_coordinator
-status: planned
+status: imported_sanitized_pending_validation
 source_repo: /home/hyperd/Documents/NixOS-Dev-Quick-Deploy
 source_path: ai-stack/mcp-servers/hybrid-coordinator
 
@@ -14,11 +14,11 @@ dependencies:
     - llama_cpp
 
 blockers:
-  - not yet imported into the standalone repo
-  - likely requires the sanitized import workflow used for large services
+  - runtime validation still pending
+  - imported tree depends on additional shared/runtime integration checks
 
 promotion_requirements:
-  - extraction manifest reviewed
-  - sanitized import performed
   - standalone build contract added
   - syntax validation passes
+  - runtime dependency validation passes
+  - runtime validation passes

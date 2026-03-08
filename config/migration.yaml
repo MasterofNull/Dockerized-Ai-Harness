@@ -8,10 +8,10 @@ ready_services:
 
 extracted_services_pending_validation:
   - aidb
+  - hybrid_coordinator
 
 pending_services:
   - llama_cpp
-  - hybrid_coordinator
   - open_webui
   - mindsdb
   - dashboard
@@ -23,4 +23,5 @@ notes:
   - The embeddings service has been extracted into this repo as the first migrated application service.
   - AIDB has been imported into this repo using the sanitized upstream import workflow.
   - AIDB remains pending runtime validation before promotion to ready_services.
-  - Hybrid coordinator still needs to be migrated into this repo as a self-contained build context.
+  - Hybrid coordinator has been imported into this repo using the sanitized upstream import workflow.
+  - Hybrid coordinator remains pending runtime validation before promotion to ready_services.

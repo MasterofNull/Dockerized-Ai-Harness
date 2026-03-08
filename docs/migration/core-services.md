@@ -50,6 +50,7 @@ build contexts into this repo incrementally.
 Current extracted-but-not-yet-ready service:
 
 - `aidb`
+- `hybrid_coordinator`
 
 `aidb` means the repo now contains a sanitized imported AIDB service tree, but
 the service has not yet been promoted to the ready baseline because runtime

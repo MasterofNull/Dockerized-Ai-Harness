@@ -72,3 +72,55 @@ services:
         condition: service_healthy
       embeddings:
         condition: service_started
+
+  hybrid-coordinator:
+    build:
+      context: ..
+      dockerfile: services/hybrid-coordinator/Dockerfile
+    restart: unless-stopped
+    ports:
+      - "${HYBRID_BIND_HOST:-127.0.0.1}:8092:8092"
+    environment:
+      MCP_SERVER_MODE: http
+      MCP_SERVER_PORT: 8092
+      HYBRID_CONFIG: /app/config/config.yaml
+      STACK_ENV: ${STACK_ENV:-}
+      HYBRID_API_KEY_FILE: /run/secrets/stack_api_key
+      QDRANT_URL: http://qdrant:6333
+      QDRANT_HOST: qdrant
+      QDRANT_PORT: 6333
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: ${POSTGRES_DB:-mcp}
+      POSTGRES_USER: ${POSTGRES_USER:-mcp}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      LLAMA_CPP_BASE_URL: http://llama-cpp:8080
+      EMBEDDING_SERVICE_URL: http://embeddings:8081
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-BAAI/bge-small-en-v1.5}
+      EMBEDDING_DIMENSIONS: 384
+      REDIS_URL: redis://redis:6379
+      HYBRID_TELEMETRY_PATH: /data/telemetry/hybrid-events.jsonl
+      TELEMETRY_PATH: /data/telemetry/hybrid-events.jsonl
+      CONTINUOUS_LEARNING_ENABLED: ${CONTINUOUS_LEARNING_ENABLED:-true}
+      LEARNING_PROCESSING_INTERVAL: ${LEARNING_PROCESSING_INTERVAL:-3600}
+      LEARNING_DATASET_THRESHOLD: ${LEARNING_DATASET_THRESHOLD:-1000}
+      LOCAL_CONFIDENCE_THRESHOLD: ${LOCAL_CONFIDENCE_THRESHOLD:-0.7}
+      HIGH_VALUE_THRESHOLD: ${HIGH_VALUE_THRESHOLD:-0.7}
+      PATTERN_EXTRACTION_ENABLED: ${PATTERN_EXTRACTION_ENABLED:-true}
+      FINETUNE_DATA_PATH: /data/fine-tuning/dataset.jsonl
+    volumes:
+      - ${AIH_STACK_ROOT:?set AIH_STACK_ROOT}/data/hybrid-coordinator:/data
+      - ${AIH_STACK_ROOT:?set AIH_STACK_ROOT}/data/telemetry:/data/telemetry
+      - ${AIH_STACK_ROOT:?set AIH_STACK_ROOT}/data/fine-tuning:/data/fine-tuning
+      - ${AIH_STACK_ROOT:?set AIH_STACK_ROOT}/secrets:/run/secrets:ro
+    depends_on:
+      qdrant:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      embeddings:
+        condition: service_started
+      aidb:
+        condition: service_started
