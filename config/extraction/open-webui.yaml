@@ -1,0 +1,12 @@
+service: open_webui
+source_of_truth:
+  upstream_refs:
+    - /home/hyperd/Documents/NixOS-Dev-Quick-Deploy/archive/podman-legacy-2026-01/local-ai-stack/docker-compose.yml
+    - /home/hyperd/Documents/NixOS-Dev-Quick-Deploy/dashboard/backend/api/config/service_endpoints.py
+  standalone_files:
+    - compose/docker-compose.apps.yaml
+    - config/open-webui.yaml
+status: extracted_pending_validation
+notes:
+  - Open WebUI is declared as a pinned localhost-only integration surface over the standalone llama.cpp runtime.
+  - This slice is non-blocking and intentionally avoids vendoring the upstream UI code.

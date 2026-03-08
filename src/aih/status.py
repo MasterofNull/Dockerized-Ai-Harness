@@ -17,6 +17,7 @@ def stack_status(paths: StackPaths, migration: dict[str, Any]) -> dict[str, Any]
     llama_contract_path = paths.generated / "config" / "llama-cpp.yaml"
     health_monitor_contract_path = paths.generated / "config" / "health-monitor.yaml"
     dashboard_contract_path = paths.generated / "config" / "dashboard.yaml"
+    open_webui_contract_path = paths.generated / "config" / "open-webui.yaml"
 
     return {
         "stack_root_exists": paths.root.exists(),
@@ -27,6 +28,7 @@ def stack_status(paths: StackPaths, migration: dict[str, Any]) -> dict[str, Any]
         "generated_llama_contract_exists": llama_contract_path.exists(),
         "generated_health_monitor_contract_exists": health_monitor_contract_path.exists(),
         "generated_dashboard_contract_exists": dashboard_contract_path.exists(),
+        "generated_open_webui_contract_exists": open_webui_contract_path.exists(),
         "ready_services": ready if isinstance(ready, list) else [],
         "extracted_services_pending_validation": extracted if isinstance(extracted, list) else [],
         "pending_services": pending if isinstance(pending, list) else [],

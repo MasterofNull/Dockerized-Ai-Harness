@@ -22,6 +22,7 @@ class RuntimeValidationTests(unittest.TestCase):
         payload = json.loads(result.stdout)
         names = {item["name"] for item in payload["checks"]}
         self.assertIn("core-compose:postgres", names)
+        self.assertIn("apps-compose:open-webui", names)
         self.assertIn("apps-compose:dashboard", names)
         self.assertIn("apps-compose:health-monitor", names)
         self.assertIn("apps-compose:management-api", names)
@@ -30,6 +31,7 @@ class RuntimeValidationTests(unittest.TestCase):
         self.assertIn("apps-compose:aidb", names)
         self.assertIn("apps-compose:hybrid-coordinator", names)
         self.assertIn("runtime-contract:services/dashboard/server.py", names)
+        self.assertIn("runtime-contract:config/open-webui.yaml", names)
         self.assertIn("runtime-contract:services/health-monitor/server.py", names)
         self.assertIn("runtime-contract:services/management-api/server.py", names)
         self.assertIn("runtime-contract:services/llama-cpp/Dockerfile", names)

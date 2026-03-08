@@ -46,6 +46,7 @@ def materialize_runtime_assets(paths: StackPaths) -> dict[str, str]:
     llama_contract_src = root / "config" / "llama-cpp.yaml"
     health_monitor_src = root / "config" / "health-monitor.yaml"
     dashboard_src = root / "config" / "dashboard.yaml"
+    open_webui_src = root / "config" / "open-webui.yaml"
     stack_config_src = root / "config" / "stack.yaml"
     migration_src = root / "config" / "migration.yaml"
 
@@ -55,6 +56,7 @@ def materialize_runtime_assets(paths: StackPaths) -> dict[str, str]:
     llama_contract_dest = paths.generated / "config" / "llama-cpp.yaml"
     health_monitor_dest = paths.generated / "config" / "health-monitor.yaml"
     dashboard_dest = paths.generated / "config" / "dashboard.yaml"
+    open_webui_dest = paths.generated / "config" / "open-webui.yaml"
     stack_config_dest = paths.generated / "config" / "stack.yaml"
     migration_dest = paths.generated / "config" / "migration.yaml"
 
@@ -68,6 +70,7 @@ def materialize_runtime_assets(paths: StackPaths) -> dict[str, str]:
     shutil.copyfile(llama_contract_src, llama_contract_dest)
     shutil.copyfile(health_monitor_src, health_monitor_dest)
     shutil.copyfile(dashboard_src, dashboard_dest)
+    shutil.copyfile(open_webui_src, open_webui_dest)
     shutil.copyfile(stack_config_src, stack_config_dest)
     shutil.copyfile(migration_src, migration_dest)
 
@@ -78,6 +81,7 @@ def materialize_runtime_assets(paths: StackPaths) -> dict[str, str]:
         "llama_contract": str(llama_contract_dest),
         "health_monitor_contract": str(health_monitor_dest),
         "dashboard_contract": str(dashboard_dest),
+        "open_webui_contract": str(open_webui_dest),
         "stack_config": str(stack_config_dest),
         "migration": str(migration_dest),
     }

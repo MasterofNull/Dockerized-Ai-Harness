@@ -7,6 +7,7 @@ ready_services:
   - embeddings
 
 extracted_services_pending_validation:
+  - open_webui
   - dashboard
   - health_monitor
   - management_api
@@ -15,12 +16,13 @@ extracted_services_pending_validation:
   - hybrid_coordinator
 
 pending_services:
-  - open_webui
   - mindsdb
 
 notes:
   - Core third-party infrastructure services are declared in the first portable compose slice.
   - The embeddings service has been extracted into this repo as the first migrated application service.
+  - Open WebUI is now declared as a pinned standalone integration service over the local llama.cpp runtime.
+  - Open WebUI remains pending runtime validation before promotion to ready_services.
   - Dashboard is now declared as a standalone non-blocking operator UI that consumes only the portable control-plane APIs.
   - Dashboard remains pending runtime validation before promotion to ready_services.
   - Health monitor is now declared as a standalone bounded-remediation service that consumes management API status and direct service probes.

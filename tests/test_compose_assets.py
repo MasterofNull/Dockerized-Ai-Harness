@@ -10,6 +10,15 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 
 
 class ComposeAssetTests(unittest.TestCase):
+    def test_apps_compose_declares_open_webui_service(self) -> None:
+        compose_path = REPO_ROOT / "compose" / "docker-compose.apps.yaml"
+        data = yaml.safe_load(compose_path.read_text(encoding="utf-8"))
+        service = data["services"]["open-webui"]
+        self.assertIn("ghcr.io/open-webui/open-webui@", service["image"])
+        self.assertEqual(service["environment"]["OPENAI_API_BASE_URL"], "http://llama-cpp:8080/v1")
+        self.assertEqual(service["environment"]["OPENAI_API_KEY"], "${OPEN_WEBUI_API_TOKEN:-local}")
+        self.assertIn("${AIH_STACK_ROOT:?set AIH_STACK_ROOT}/data/open-webui:/app/backend/data", service["volumes"])
+
     def test_apps_compose_declares_dashboard_service(self) -> None:
         compose_path = REPO_ROOT / "compose" / "docker-compose.apps.yaml"
         data = yaml.safe_load(compose_path.read_text(encoding="utf-8"))

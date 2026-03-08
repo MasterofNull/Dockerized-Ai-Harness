@@ -17,6 +17,11 @@
     },
     {
       "detail": "declared in app compose",
+      "name": "apps-compose:open-webui",
+      "ok": true
+    },
+    {
+      "detail": "declared in app compose",
       "name": "apps-compose:dashboard",
       "ok": true
     },
@@ -48,6 +53,16 @@
     {
       "detail": "declared in app compose",
       "name": "apps-compose:hybrid-coordinator",
+      "ok": true
+    },
+    {
+      "detail": "present",
+      "name": "runtime-contract:config/extraction/open-webui.yaml",
+      "ok": true
+    },
+    {
+      "detail": "present",
+      "name": "runtime-contract:config/open-webui.yaml",
       "ok": true
     },
     {
@@ -517,7 +532,7 @@
   ],
   "summary": {
     "failed_checks": 1,
-    "passed_checks": 101,
-    "total_checks": 102
+    "passed_checks": 104,
+    "total_checks": 105
   }
 }

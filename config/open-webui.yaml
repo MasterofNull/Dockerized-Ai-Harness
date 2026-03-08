@@ -1,0 +1,14 @@
+schema_version: 1
+
+runtime:
+  image: ghcr.io/open-webui/open-webui@sha256:18c1475e636245e2f439b59b4a2b38e1965c881856092d21e5efc38da7e1dac3
+  bind_host: 127.0.0.1
+  port: 3001
+  failure_policy: non_blocking
+
+integration:
+  openai_api_base_url: http://llama-cpp:8080/v1
+  openai_api_token_env: OPEN_WEBUI_API_TOKEN
+  webui_auth: false
+  enable_rag_web_search: true
+  enable_ollama_api: false
