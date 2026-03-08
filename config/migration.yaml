@@ -7,11 +7,10 @@ ready_services:
   - embeddings
 
 extracted_services_pending_validation:
-  - aidb_contract
+  - aidb
 
 pending_services:
   - llama_cpp
-  - aidb
   - hybrid_coordinator
   - open_webui
   - mindsdb
@@ -22,6 +21,6 @@ pending_services:
 notes:
   - Core third-party infrastructure services are declared in the first portable compose slice.
   - The embeddings service has been extracted into this repo as the first migrated application service.
-  - AIDB now has a formal extraction contract and dependency manifest in this repo.
-  - Direct AIDB code vendoring remains blocked by the secret guard and needs a sanitized import path.
+  - AIDB has been imported into this repo using the sanitized upstream import workflow.
+  - AIDB remains pending runtime validation before promotion to ready_services.
   - Hybrid coordinator still needs to be migrated into this repo as a self-contained build context.

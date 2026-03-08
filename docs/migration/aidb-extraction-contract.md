@@ -2,7 +2,7 @@
 
 ## Status
 
-Planned and inventoried. Not yet vendored into this repository.
+Sanitized import completed. Runtime validation still pending.
 
 ## Why This Exists
 
@@ -11,9 +11,8 @@ direct raw import of the upstream service tree is blocked by the repository's
 secret guard due to legacy example syntax and credential-oriented identifiers in
 the upstream files.
 
-This contract records the exact import boundary so the next slice can sanitize
-and extract the service deliberately rather than landing a noisy or policy-
-violating copy.
+This contract records the import boundary and the sanitizing workflow used to
+land the current repository-safe AIDB tree.
 
 ## Source Location
 
@@ -53,11 +52,15 @@ violating copy.
   - schema and DB integration
 - Shared helper dependencies that need standalone-safe copies
 
+## Completed in Current Slice
+
+1. Sanitized upstream import path created.
+2. Repository-safe AIDB tree imported into `services/aidb`.
+3. AIDB compose declaration restored in `compose/docker-compose.apps.yaml`.
+4. Syntax-level validation added for the imported tree.
+
 ## Next Required Work
 
-1. Sanitize upstream example/doc patterns that trip the local secret guard.
-2. Copy the AIDB service tree into a standalone-safe location in thin slices.
-3. Add a standalone-specific Docker build contract.
-4. Wire AIDB into `compose/docker-compose.apps.yaml`.
-5. Add syntax and config validation first.
-6. Add runtime validation after extraction lands cleanly.
+1. Validate the imported tree against required shared/runtime dependencies.
+2. Add runtime validation for the AIDB container contract.
+3. Promote AIDB from extracted pending validation to ready once verified.

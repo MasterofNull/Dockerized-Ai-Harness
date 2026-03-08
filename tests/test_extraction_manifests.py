@@ -14,7 +14,8 @@ class ExtractionManifestTests(unittest.TestCase):
         manifest = yaml.safe_load((REPO_ROOT / "config" / "extraction" / "aidb.yaml").read_text(encoding="utf-8"))
         self.assertEqual(manifest["service"], "aidb")
         self.assertIn("postgres", manifest["dependencies"]["runtime"])
-        self.assertIn("secret-guard false positives from upstream examples and credential-oriented syntax", manifest["blockers"])
+        self.assertEqual(manifest["status"], "imported_sanitized_pending_validation")
+        self.assertIn("runtime validation still pending", manifest["blockers"])
 
 
 if __name__ == "__main__":

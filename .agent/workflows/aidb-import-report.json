@@ -1,6 +1,6 @@
 {
   "copied_files": 33,
-  "destination": "/tmp/dockerized-ai-harness-aidb-import",
+  "destination": "/home/hyperd/Documents/Dockerized-Ai-Harness/services/aidb",
   "service": "aidb",
   "skipped_files": [
     "SECURITY-NOTES.md",

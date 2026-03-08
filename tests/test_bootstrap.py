@@ -47,8 +47,7 @@ class BootstrapTests(unittest.TestCase):
             payload = json.loads(result.stdout)
             self.assertIn("postgres", payload["ready_services"])
             self.assertIn("embeddings", payload["ready_services"])
-            self.assertIn("aidb_contract", payload["extracted_services_pending_validation"])
-            self.assertIn("aidb", payload["pending_services"])
+            self.assertIn("aidb", payload["extracted_services_pending_validation"])
             self.assertIn("hybrid_coordinator", payload["pending_services"])
 
 

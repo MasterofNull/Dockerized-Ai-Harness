@@ -49,8 +49,8 @@ build contexts into this repo incrementally.
 
 Current extracted-but-not-yet-ready service:
 
-- `aidb_contract`
+- `aidb`
 
-`aidb_contract` means the repo now contains the extraction plan and dependency
-inventory for AIDB, but the raw code import still needs a sanitized migration
-path before it can be committed under the active secret guard.
+`aidb` means the repo now contains a sanitized imported AIDB service tree, but
+the service has not yet been promoted to the ready baseline because runtime
+validation and dependency integration still need to be completed.

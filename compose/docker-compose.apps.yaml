@@ -25,3 +25,50 @@ services:
       timeout: 10s
       retries: 10
       start_period: 180s
+
+  aidb:
+    build:
+      context: ..
+      dockerfile: services/aidb/Dockerfile
+    restart: unless-stopped
+    ports:
+      - "${AIDB_BIND_HOST:-127.0.0.1}:8091:8091"
+    environment:
+      AIDB_CONFIG: /app/config/config.yaml
+      STACK_ENV: ${STACK_ENV:-}
+      AIDB_POSTGRES_HOST: postgres
+      AIDB_POSTGRES_PORT: 5432
+      AIDB_POSTGRES_DB: ${POSTGRES_DB:-mcp}
+      AIDB_POSTGRES_USER: ${POSTGRES_USER:-mcp}
+      AIDB_POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: ${POSTGRES_DB:-mcp}
+      POSTGRES_USER: ${POSTGRES_USER:-mcp}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      AIDB_REDIS_HOST: redis
+      AIDB_REDIS_PORT: 6379
+      QDRANT_URL: http://qdrant:6333
+      QDRANT_HOST: qdrant
+      QDRANT_PORT: 6333
+      LLAMA_CPP_BASE_URL: http://llama-cpp:8080
+      EMBEDDING_SERVICE_URL: http://embeddings:8081
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-BAAI/bge-small-en-v1.5}
+      EMBEDDING_DIMENSIONS: 384
+      AIDB_API_KEY_FILE: /run/secrets/stack_api_key
+      AIDB_TELEMETRY_PATH: /data/telemetry/aidb-events.jsonl
+      AIDB_TOOL_DISCOVERY_ENABLED: "true"
+      AIDB_TOOL_DISCOVERY_INTERVAL: 300
+    volumes:
+      - ${AIH_STACK_ROOT:?set AIH_STACK_ROOT}/data/aidb:/data
+      - ${AIH_STACK_ROOT:?set AIH_STACK_ROOT}/data/telemetry:/data/telemetry
+      - ${AIH_STACK_ROOT:?set AIH_STACK_ROOT}/secrets:/run/secrets:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      qdrant:
+        condition: service_healthy
+      embeddings:
+        condition: service_started

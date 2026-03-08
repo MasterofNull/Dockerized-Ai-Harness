@@ -1,5 +1,5 @@
 service: aidb
-status: planned
+status: imported_sanitized_pending_validation
 source_repo: /home/hyperd/Documents/NixOS-Dev-Quick-Deploy
 source_path: ai-stack/mcp-servers/aidb
 
@@ -31,10 +31,10 @@ shared_dependencies:
   - shared/tool_security_auditor.py
 
 blockers:
-  - secret-guard false positives from upstream examples and credential-oriented syntax
+  - runtime validation still pending
+  - imported tree depends on additional shared/runtime integration checks
 
 promotion_requirements:
-  - sanitized import path defined
   - standalone build contract added
   - syntax validation passes
   - runtime validation passes
