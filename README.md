@@ -1,5 +1,15 @@
 # Dockerized AI Harness
 
+```text
+    ____             __             _              __   ___    ____
+   / __ \____  _____/ /_____  _____(_)___  ___  __/ /  /   |  /  _/
+  / / / / __ \/ ___/ //_/ _ \/ ___/ /_  / / _ \/ / /  / /| |  / /
+ / /_/ / /_/ / /__/ ,< /  __/ /  / / / /_/  __/ / /  / ___ |_/ /
+/_____/\____/\___/_/|_|\___/_/  /_/ /___/\___/_/_/  /_/  |_/___/
+
+  Harness-grade local AI infrastructure for operators, builders, and agents.
+```
+
 > Portable local AI infrastructure with a single declarative control plane, host-directory persistence, and a migration path away from NixOS-only service wiring.
 
 <p align="center">
@@ -12,6 +22,26 @@
   <code>TLS-first</code>
   <code>GPU-preferred</code>
   <code>Host-directory persistence</code>
+</p>
+
+<p align="center">
+  <a href="https://github.com/sponsors/MasterofNull"><strong>Sponsor on GitHub</strong></a>
+  ·
+  <a href="https://ko-fi.com/MasterofNull"><strong>Support on Ko-fi</strong></a>
+  ·
+  <a href="https://github.com/MasterofNull/Hyper-NixOS#-support--donations"><strong>Funding / Donations</strong></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/sponsors/MasterofNull">
+    <img alt="GitHub Sponsors" src="https://img.shields.io/badge/GitHub%20Sponsors-MasterofNull-181717?style=for-the-badge&logo=github" />
+  </a>
+  <a href="https://ko-fi.com/MasterofNull">
+    <img alt="Ko-fi" src="https://img.shields.io/badge/Ko--fi-MasterofNull-ff5f5f?style=for-the-badge&logo=ko-fi&logoColor=white" />
+  </a>
+  <a href="https://github.com/MasterofNull/Hyper-NixOS#-support--donations">
+    <img alt="Support the Project" src="https://img.shields.io/badge/Support-Indie%20Development-bc9a5f?style=for-the-badge" />
+  </a>
 </p>
 
 ---
@@ -29,6 +59,15 @@ The goal is not to build another toy compose bundle. The goal is to turn the exi
 - support bounded self-healing, updates, backup, restore, and uninstall workflows
 
 This repository is the extraction target for that work.
+
+## Identity
+
+This is an infrastructure repo, but it is not trying to be anonymous infrastructure.
+
+- operator-first instead of demo-first
+- agent-compatible instead of agent-dependent
+- portable without erasing the advanced workflow features that made the original harness worth extracting
+- built with an indie systems mindset: practical, opinionated, sharp-edged where necessary, and deliberately high-leverage
 
 ## What It Does
 
