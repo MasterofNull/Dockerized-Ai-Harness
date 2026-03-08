@@ -1,0 +1,52 @@
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+CLI = REPO_ROOT / "scripts" / "aih"
+
+
+class BootstrapTests(unittest.TestCase):
+    def test_bootstrap_materializes_stack_root(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            env = os.environ.copy()
+            env["AIH_STACK_ROOT"] = tmp
+            result = subprocess.run(
+                [str(CLI), "--format", "json", "bootstrap"],
+                cwd=REPO_ROOT,
+                env=env,
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            payload = json.loads(result.stdout)
+            self.assertEqual(payload["stack_root"], tmp)
+            self.assertTrue((Path(tmp) / "generated" / "compose" / "docker-compose.core.yaml").exists())
+            self.assertTrue((Path(tmp) / "generated" / "env" / "stack.env.example").exists())
+            self.assertTrue((Path(tmp) / "state" / "bootstrap.json").exists())
+
+    def test_status_reports_ready_services(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            env = os.environ.copy()
+            env["AIH_STACK_ROOT"] = tmp
+            result = subprocess.run(
+                [str(CLI), "--format", "json", "status"],
+                cwd=REPO_ROOT,
+                env=env,
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            payload = json.loads(result.stdout)
+            self.assertIn("postgres", payload["ready_services"])
+            self.assertIn("aidb", payload["pending_services"])
+
+
+if __name__ == "__main__":
+    unittest.main()
