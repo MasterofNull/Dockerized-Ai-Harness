@@ -1,0 +1,17 @@
+{
+  "user_intent": "Initialize Dockerized-Ai-Harness as the standalone, system-agnostic successor to the current NixOS-bound AI stack harness",
+  "definition_of_done": "Portable deployment scope is defined, migration phases are documented, first implementation slice is selected, and validations plus rollback are recorded",
+  "depth_expectation": "standard",
+  "spirit_constraints": [
+    "declarative-first",
+    "capture validation evidence",
+    "avoid hardcoded secrets and service literals",
+    "separate host-specific concerns from portable containerized services"
+  ],
+  "no_early_exit_without": [
+    "portable_scope_documented",
+    "syntax_build_test_smoke_pass",
+    "evidence_recorded",
+    "rollback_documented"
+  ]
+}

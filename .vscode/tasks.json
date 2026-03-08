@@ -1,0 +1,35 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "AI: workflows list",
+      "type": "shell",
+      "command": "scripts/ai/aqd workflows list",
+      "problemMatcher": []
+    },
+    {
+      "label": "AI: primer",
+      "type": "shell",
+      "command": "scripts/ai/aqd workflows primer --target . --objective \"resume task\"",
+      "problemMatcher": []
+    },
+    {
+      "label": "AI: brownfield plan",
+      "type": "shell",
+      "command": "scripts/ai/aqd workflows brownfield --target . --objective \"plan next validated slice\"",
+      "problemMatcher": []
+    },
+    {
+      "label": "AI: start harness workflow",
+      "type": "shell",
+      "command": ".agent/commands/start-workflow.sh \"initialize workflow and phase 01\"",
+      "problemMatcher": []
+    },
+    {
+      "label": "AI: hints (codex)",
+      "type": "shell",
+      "command": "scripts/ai/aq-hints \"current objective\" --format=json --agent=codex",
+      "problemMatcher": []
+    }
+  ]
+}

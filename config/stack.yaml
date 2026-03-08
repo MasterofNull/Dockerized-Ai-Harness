@@ -1,0 +1,103 @@
+schema_version: 1
+
+stack:
+  name: dockerized-ai-harness
+  mode: full
+  default_profile: full
+  management_api:
+    enabled: true
+    listen_host: 127.0.0.1
+    tls: true
+    auth: required
+  tls:
+    enabled: true
+    bootstrap_generated: true
+  persistence:
+    mode: host-directories
+    stack_root_env: AIH_STACK_ROOT
+    default_root: ~/.local/share/dockerized-ai-harness
+  platform_support:
+    hosts:
+      - linux
+      - macos
+      - windows-wsl2
+    architectures:
+      - amd64
+      - arm64
+  runtime:
+    gpu_preferred: true
+    cpu_fallback: true
+    localhost_only_by_default: true
+
+profiles:
+  full:
+    description: Full standalone stack with all default features enabled.
+    services:
+      - postgres
+      - redis
+      - qdrant
+      - embeddings
+      - llama_cpp
+      - aidb
+      - hybrid_coordinator
+      - open_webui
+      - mindsdb
+      - dashboard
+      - health_monitor
+      - management_api
+
+services:
+  postgres:
+    enabled: true
+    required_by_default: true
+  redis:
+    enabled: true
+    required_by_default: true
+  qdrant:
+    enabled: true
+    required_by_default: true
+  embeddings:
+    enabled: true
+    required_by_default: true
+  llama_cpp:
+    enabled: true
+    required_by_default: true
+  aidb:
+    enabled: true
+    required_by_default: true
+  hybrid_coordinator:
+    enabled: true
+    required_by_default: true
+  open_webui:
+    enabled: true
+    required_by_default: true
+  mindsdb:
+    enabled: true
+    required_by_default: true
+  dashboard:
+    enabled: true
+    required_by_default: false
+    failure_policy: non_blocking
+  health_monitor:
+    enabled: true
+    required_by_default: true
+  management_api:
+    enabled: true
+    required_by_default: true
+
+operations:
+  self_healing:
+    enabled: true
+    retry_limit: 3
+    cooldown_seconds: 30
+  updates:
+    confirmation_required: true
+    automatic_rollback: true
+    snapshot_before_operation: true
+  backups:
+    automated: true
+    include_secrets_by_default: false
+    cross_machine_restore: true
+  uninstall:
+    confirmation_required: true
+    default_mode: full-wipe

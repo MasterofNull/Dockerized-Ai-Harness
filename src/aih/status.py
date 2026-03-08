@@ -1,0 +1,23 @@
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Any
+
+from .paths import StackPaths
+
+
+def stack_status(paths: StackPaths, migration: dict[str, Any]) -> dict[str, Any]:
+    ready = migration.get("ready_services", [])
+    pending = migration.get("pending_services", [])
+    bootstrap_state = paths.state / "bootstrap.json"
+    compose_path = paths.generated / "compose" / "docker-compose.core.yaml"
+    env_path = paths.generated / "env" / "stack.env.example"
+
+    return {
+        "stack_root_exists": paths.root.exists(),
+        "bootstrap_state_exists": bootstrap_state.exists(),
+        "generated_core_compose_exists": compose_path.exists(),
+        "generated_env_exists": env_path.exists(),
+        "ready_services": ready if isinstance(ready, list) else [],
+        "pending_services": pending if isinstance(pending, list) else [],
+    }

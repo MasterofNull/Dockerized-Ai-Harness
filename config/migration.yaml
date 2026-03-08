@@ -1,0 +1,21 @@
+phase: 3
+
+ready_services:
+  - postgres
+  - redis
+  - qdrant
+
+pending_services:
+  - embeddings
+  - llama_cpp
+  - aidb
+  - hybrid_coordinator
+  - open_webui
+  - mindsdb
+  - dashboard
+  - health_monitor
+  - management_api
+
+notes:
+  - Core third-party infrastructure services are declared in the first portable compose slice.
+  - Application and management services still need to be migrated into this repo as self-contained build contexts.

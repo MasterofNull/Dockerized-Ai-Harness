@@ -1,0 +1,73 @@
+from __future__ import annotations
+
+import json
+import shutil
+from datetime import datetime, timezone
+from pathlib import Path
+
+from .paths import StackPaths
+
+
+def utc_now() -> str:
+    return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+
+
+def repo_root() -> Path:
+    return Path(__file__).resolve().parents[2]
+
+
+def ensure_stack_root(paths: StackPaths) -> None:
+    for path in (
+        paths.root,
+        paths.config,
+        paths.generated,
+        paths.state,
+        paths.logs,
+        paths.audit,
+        paths.data,
+        paths.models,
+        paths.secrets,
+        paths.certs,
+        paths.backups,
+    ):
+        path.mkdir(parents=True, exist_ok=True)
+
+
+def write_json(path: Path, payload: dict[str, object]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+
+def materialize_runtime_assets(paths: StackPaths) -> dict[str, str]:
+    root = repo_root()
+    compose_src = root / "compose" / "docker-compose.core.yaml"
+    env_src = root / "config" / "stack.env.example"
+
+    compose_dest = paths.generated / "compose" / "docker-compose.core.yaml"
+    env_dest = paths.generated / "env" / "stack.env.example"
+
+    compose_dest.parent.mkdir(parents=True, exist_ok=True)
+    env_dest.parent.mkdir(parents=True, exist_ok=True)
+
+    shutil.copyfile(compose_src, compose_dest)
+    shutil.copyfile(env_src, env_dest)
+
+    return {
+        "compose": str(compose_dest),
+        "env_example": str(env_dest),
+    }
+
+
+def bootstrap_stack(paths: StackPaths, config_path: Path, migration: dict[str, object]) -> dict[str, object]:
+    ensure_stack_root(paths)
+    assets = materialize_runtime_assets(paths)
+    payload = {
+        "bootstrapped_at": utc_now(),
+        "config_path": str(config_path),
+        "stack_root": str(paths.root),
+        "generated_assets": assets,
+        "migration": migration,
+    }
+    write_json(paths.state / "bootstrap.json", payload)
+    write_json(paths.state / "last-known-good.json", payload)
+    return payload
