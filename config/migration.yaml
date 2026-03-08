@@ -7,6 +7,7 @@ ready_services:
   - embeddings
 
 extracted_services_pending_validation:
+  - health_monitor
   - management_api
   - llama_cpp
   - aidb
@@ -16,11 +17,12 @@ pending_services:
   - open_webui
   - mindsdb
   - dashboard
-  - health_monitor
 
 notes:
   - Core third-party infrastructure services are declared in the first portable compose slice.
   - The embeddings service has been extracted into this repo as the first migrated application service.
+  - Health monitor is now declared as a standalone bounded-remediation service that consumes management API status and direct service probes.
+  - Health monitor remains pending runtime validation before promotion to ready_services.
   - Management API is now declared as a standalone localhost-first authenticated control-plane service.
   - Management API remains pending runtime validation before promotion to ready_services.
   - Llama.cpp is now declared as a standalone local build wrapper with an explicit runtime and model-selection contract.

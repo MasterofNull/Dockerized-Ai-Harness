@@ -1,0 +1,42 @@
+schema_version: 1
+
+services:
+  - id: management_api
+    name: Management API
+    probe: management-status
+  - id: postgres
+    name: Postgres
+    probe: tcp
+    host: postgres
+    port: 5432
+  - id: redis
+    name: Redis
+    probe: tcp
+    host: redis
+    port: 6379
+  - id: qdrant
+    name: Qdrant
+    probe: http
+    url: http://qdrant:6333/healthz
+  - id: embeddings
+    name: Embeddings
+    probe: http
+    url: http://embeddings:8081/health
+  - id: llama_cpp
+    name: llama.cpp
+    probe: http
+    url: http://llama-cpp:8080/health
+  - id: aidb
+    name: AIDB
+    probe: http
+    url: http://aidb:8091/health
+  - id: hybrid_coordinator
+    name: Hybrid Coordinator
+    probe: http
+    url: http://hybrid-coordinator:8092/health
+
+policy:
+  retry_limit: 3
+  cooldown_seconds: 30
+  fail_gracefully: true
+  remediation_mode: report-and-retry

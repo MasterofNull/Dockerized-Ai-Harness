@@ -1,4 +1,34 @@
 services:
+  health-monitor:
+    build:
+      context: ..
+      dockerfile: services/health-monitor/Dockerfile
+    restart: unless-stopped
+    ports:
+      - "${HEALTH_MONITOR_BIND_HOST:-127.0.0.1}:8095:8095"
+    environment:
+      AIH_STACK_ROOT: /stack
+      HEALTH_MONITOR_HOST: 0.0.0.0
+      HEALTH_MONITOR_PORT: 8095
+      HEALTH_MONITOR_AUTH_FILE: /run/secrets/health_monitor_auth_value
+      MANAGEMENT_API_AUTH_FILE: /run/secrets/management_api_auth_value
+      MANAGEMENT_API_STATUS_URL: http://management-api:8787/v1/status
+      MANAGEMENT_API_HEALTH_URL: http://management-api:8787/health
+      HEALTH_MONITOR_CONFIG_PATH: /stack/generated/config/health-monitor.yaml
+      HEALTH_MONITOR_RETRY_LIMIT: ${HEALTH_MONITOR_RETRY_LIMIT:-3}
+      HEALTH_MONITOR_COOLDOWN_SECONDS: ${HEALTH_MONITOR_COOLDOWN_SECONDS:-30}
+    volumes:
+      - ${AIH_STACK_ROOT:?set AIH_STACK_ROOT}/generated:/stack/generated:ro
+      - ${AIH_STACK_ROOT:?set AIH_STACK_ROOT}/state:/stack/state:ro
+      - ${AIH_STACK_ROOT:?set AIH_STACK_ROOT}/data/health-monitor:/data
+      - ${AIH_STACK_ROOT:?set AIH_STACK_ROOT}/secrets:/run/secrets:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; import sys; r=urllib.request.urlopen('http://127.0.0.1:8095/health', timeout=5); sys.exit(0 if r.status == 200 else 1)"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 20s
+
   management-api:
     build:
       context: ..
@@ -131,6 +161,8 @@ services:
       - ${AIH_STACK_ROOT:?set AIH_STACK_ROOT}/data/telemetry:/data/telemetry
       - ${AIH_STACK_ROOT:?set AIH_STACK_ROOT}/secrets:/run/secrets:ro
     depends_on:
+      health-monitor:
+        condition: service_started
       management-api:
         condition: service_started
       llama-cpp:
@@ -185,6 +217,8 @@ services:
       - ${AIH_STACK_ROOT:?set AIH_STACK_ROOT}/data/fine-tuning:/data/fine-tuning
       - ${AIH_STACK_ROOT:?set AIH_STACK_ROOT}/secrets:/run/secrets:ro
     depends_on:
+      health-monitor:
+        condition: service_started
       management-api:
         condition: service_started
       llama-cpp:

@@ -15,6 +15,7 @@ def stack_status(paths: StackPaths, migration: dict[str, Any]) -> dict[str, Any]
     apps_compose_path = paths.generated / "compose" / "docker-compose.apps.yaml"
     env_path = paths.generated / "env" / "stack.env.example"
     llama_contract_path = paths.generated / "config" / "llama-cpp.yaml"
+    health_monitor_contract_path = paths.generated / "config" / "health-monitor.yaml"
 
     return {
         "stack_root_exists": paths.root.exists(),
@@ -23,6 +24,7 @@ def stack_status(paths: StackPaths, migration: dict[str, Any]) -> dict[str, Any]
         "generated_apps_compose_exists": apps_compose_path.exists(),
         "generated_env_exists": env_path.exists(),
         "generated_llama_contract_exists": llama_contract_path.exists(),
+        "generated_health_monitor_contract_exists": health_monitor_contract_path.exists(),
         "ready_services": ready if isinstance(ready, list) else [],
         "extracted_services_pending_validation": extracted if isinstance(extracted, list) else [],
         "pending_services": pending if isinstance(pending, list) else [],

@@ -17,6 +17,11 @@
     },
     {
       "detail": "declared in app compose",
+      "name": "apps-compose:health-monitor",
+      "ok": true
+    },
+    {
+      "detail": "declared in app compose",
       "name": "apps-compose:management-api",
       "ok": true
     },
@@ -38,6 +43,31 @@
     {
       "detail": "declared in app compose",
       "name": "apps-compose:hybrid-coordinator",
+      "ok": true
+    },
+    {
+      "detail": "present",
+      "name": "runtime-contract:services/health-monitor/Dockerfile",
+      "ok": true
+    },
+    {
+      "detail": "present",
+      "name": "runtime-contract:services/health-monitor/server.py",
+      "ok": true
+    },
+    {
+      "detail": "present",
+      "name": "runtime-contract:services/health-monitor/requirements.txt",
+      "ok": true
+    },
+    {
+      "detail": "present",
+      "name": "runtime-contract:config/extraction/health-monitor.yaml",
+      "ok": true
+    },
+    {
+      "detail": "present",
+      "name": "runtime-contract:config/health-monitor.yaml",
       "ok": true
     },
     {
@@ -73,6 +103,11 @@
     {
       "detail": "present",
       "name": "runtime-contract:config/llama-cpp.yaml",
+      "ok": true
+    },
+    {
+      "detail": "compiled",
+      "name": "py-compile:services/health-monitor/server.py",
       "ok": true
     },
     {
@@ -442,7 +477,7 @@
   ],
   "summary": {
     "failed_checks": 1,
-    "passed_checks": 86,
-    "total_checks": 87
+    "passed_checks": 93,
+    "total_checks": 94
   }
 }

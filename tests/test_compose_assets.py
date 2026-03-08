@@ -10,6 +10,14 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 
 
 class ComposeAssetTests(unittest.TestCase):
+    def test_apps_compose_declares_health_monitor_service(self) -> None:
+        compose_path = REPO_ROOT / "compose" / "docker-compose.apps.yaml"
+        data = yaml.safe_load(compose_path.read_text(encoding="utf-8"))
+        service = data["services"]["health-monitor"]
+        self.assertEqual(service["build"]["dockerfile"], "services/health-monitor/Dockerfile")
+        self.assertEqual(service["environment"]["HEALTH_MONITOR_CONFIG_PATH"], "/stack/generated/config/health-monitor.yaml")
+        self.assertIn("${AIH_STACK_ROOT:?set AIH_STACK_ROOT}/data/health-monitor:/data", service["volumes"])
+
     def test_apps_compose_declares_management_api_service(self) -> None:
         compose_path = REPO_ROOT / "compose" / "docker-compose.apps.yaml"
         data = yaml.safe_load(compose_path.read_text(encoding="utf-8"))
