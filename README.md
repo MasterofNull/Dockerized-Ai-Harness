@@ -42,6 +42,69 @@ The harness is being built as a full local AI operations layer, not just a singl
 
 The repo also carries the migration evidence, validation tooling, and control-plane code needed to move from the old systemd/NixOS world into a standalone deployment model.
 
+## What Makes The Harness Notable
+
+This project is notable because the deployment layer is only one part of the system. The harness is also meant to preserve the higher-order AI workflow features that made the original stack interesting in the first place.
+
+### Tooling Layer
+
+The harness is designed to expose a structured tooling layer to both humans and AI agents rather than forcing everything through one opaque chat endpoint.
+
+- declarative service registry and generated runtime contracts
+- tool discovery surfaces in AIDB
+- management and health APIs intended for both operators and agents
+- dashboard and UI surfaces that sit on top of those same machine-readable APIs
+- migration path for custom harness-layer tooling, workflows, and commands
+
+### Progressive Disclosure
+
+The original system was built around progressive disclosure instead of always dumping the entire capability surface into every interaction. That model remains part of the standalone target.
+
+- minimal-to-detailed capability exposure depending on task context
+- token-discipline for remote and local orchestration loops
+- explicit discovery paths for tools, docs, and runtime state
+- design intent to make the stack usable by agents without wasting context budget
+
+### Recursive Improvement Loops
+
+The harness is also intended to preserve the recursive and feedback-oriented workflow model from the source system.
+
+- iterative local improvement loops instead of one-shot responses
+- bounded self-healing and retry policies
+- feedback collection paths that can be used to refine routing and behavior
+- architecture support for pessimistic, one-change-per-cycle improvement workflows
+
+### Continuous Learning and Pattern Retention
+
+The extracted app services already reflect that this is not just a static inference bundle.
+
+- continuous learning daemons and learning-data paths in the hybrid coordinator layer
+- interaction tracking and telemetry pathways
+- pattern extraction, fine-tuning data paths, and memory-oriented service design
+- RAG-oriented retrieval surfaces backed by embeddings, Qdrant, and AIDB
+
+### Agent-Facing System Design
+
+The harness is being shaped as an operator system that AI agents can actually work with.
+
+- machine-readable status and runtime evidence
+- contract-first migration slices
+- centralized stack root for predictable inspection and repair
+- explicit auditability and eventual backup / restore / update workflows
+- service graph designed for both direct user operation and agent mediation
+
+## Major Harness Capabilities
+
+Once fully runtime-validated on a machine with a container engine, the target system is meant to provide:
+
+- local retrieval-augmented workflows through embeddings, Qdrant, and AIDB
+- recursive language-model style multi-turn augmentation through the hybrid coordinator layer
+- progressive disclosure for capability, documentation, and tool surfacing
+- semantic tooling and discovery-oriented execution paths
+- continuous learning and feedback-driven refinement
+- self-healing health supervision with bounded remediation
+- management, dashboard, and UI layers on top of the same local control-plane APIs
+
 ## Design Priorities
 
 This project is intentionally opinionated.
@@ -58,6 +121,16 @@ This project is intentionally opinionated.
 | Backup/restore | Built into the system design, not left as an afterthought |
 | Portability target | Linux, macOS, Windows via WSL2 |
 | Nix integration | Supported when detected, not required |
+
+## Design Considerations
+
+The harness is intentionally trying to preserve advanced behavior without recreating the exact host-bound architecture of the old repo.
+
+- The standalone version keeps the agentic and recursive workflow goals, but moves them behind portable runtime contracts.
+- It keeps progressive disclosure, continuous learning, and tool discovery in scope instead of stripping the project down to “just containers”.
+- It prefers machine-readable local APIs and generated contracts over host-specific systemd wiring.
+- It preserves non-blocking operator surfaces like the dashboard and Open WebUI while keeping the core stack authoritative.
+- It treats runtime validation as a real gate. A service is not considered fully promoted just because its compose block exists.
 
 ## Current Repository Status
 
